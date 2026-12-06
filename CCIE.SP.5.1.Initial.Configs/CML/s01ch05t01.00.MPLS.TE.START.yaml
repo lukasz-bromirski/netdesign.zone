@@ -33,7 +33,7 @@ nodes:
           \ ipv4 address 12.39.191.11 255.255.255.0\n ipv6 address fe80::11 link-local\n\
           \ ipv6 address 2001:12:39:191::11/64\n load-interval 30\n no shutdown\n\
           !\ninterface GigabitEthernet0/0/0/5\n ipv4 address 12.39.171.11 255.255.255.0\n\
-          \ ipv6 address fe80::1 link-local\n ipv6 address 2001:12:39:171::11/64\n\
+          \ ipv6 address fe80::11 link-local\n ipv6 address 2001:12:39:171::11/64\n\
           \ load-interval 30\n no shutdown\n!\ninterface GigabitEthernet0/0/0/6\n\
           \ ipv4 address 12.39.181.11 255.255.255.0\n ipv6 address fe80::11 link-local\n\
           \ ipv6 address 2001:12:39:181::11/64\n load-interval 30\n no shutdown\n\
@@ -492,7 +492,7 @@ nodes:
           \ 255.255.255.0\n ipv6 address fe80::15 link-local\n ipv6 address 2001:12:39:45::15/64\n\
           \ load-interval 30\n no shutdown\n!\ninterface GigabitEthernet0/0/0/3\n\
           \ ipv4 address 12.39.25.15 255.255.255.0\n ipv6 address fe80::15 link-local\n\
-          \ ipv6 address 2001:12:39:25::16/64\n load-interval 30\n no shutdown\n!\n\
+          \ ipv6 address 2001:12:39:25::15/64\n load-interval 30\n no shutdown\n!\n\
           interface GigabitEthernet0/0/0/4\n ipv4 address 12.39.58.15 255.255.255.0\n\
           \ ipv6 address fe80::15 link-local\n ipv6 address 2001:12:39:58::15/64\n\
           \ load-interval 30\n no shutdown\n!\nroute-policy DROP\n  drop\nend-policy\n\
@@ -1681,7 +1681,7 @@ nodes:
           !\n! Last configuration change at Mon Jan 1 01:00:01 2026 by cisco\n!\n\
           version 15.9\nservice timestamps debug datetime msec\nservice timestamps\
           \ log datetime msec\nno service password-encryption\nservice sequence-numbers\n\
-          !\nhostname GREEN-R3\n!\nboot-start-marker\nboot-end-marker\n!\nvrf definition\
+          !\nhostname GREEN-93\n!\nboot-start-marker\nboot-end-marker\n!\nvrf definition\
           \ MGMNT\n rd 999:999\n !\n address-family ipv4\n exit-address-family\n !\n\
           \ address-family ipv6\n exit-address-family\n!\nno logging console\nenable\
           \ password cisco\n!\nno aaa new-model\n!\nmmi polling-interval 60\nno mmi\
@@ -2197,7 +2197,7 @@ nodes:
           \ 12.39.147.71 255.255.255.0\n negotiation auto\n ipv6 address FE80::71\
           \ link-local\n ipv6 address 2001:12:39:147::71/64\n no shutdown\n no mop\
           \ sysid\n!\ninterface GigabitEthernet3\n ip address 172.16.66.1 255.255.255.0\n\
-          \ negotiation auto\n ipv6 address FE80::1 link-local\n ipv6 address 2001:DB8:7181::71/64\n\
+          \ negotiation auto\n ipv6 address FE80::71 link-local\n ipv6 address 2001:DB8:7181::71/64\n\
           \ no shutdown\n no mop sysid\n!\ninterface GigabitEthernet4\n no ip address\n\
           \ shutdown\n negotiation auto\n no shutdown\n no mop sysid\n!\nrouter bgp\
           \ 109\n bgp router-id 109.109.255.1\n bgp log-neighbor-changes\n no bgp\
@@ -2371,7 +2371,7 @@ nodes:
           \ 172.16.99.1 255.255.255.0\n negotiation auto\n ipv6 address FE80::74 link-local\n\
           \ ipv6 address 2001:DB8:7484::74/64\n no shutdown\n no mop sysid\n!\ninterface\
           \ GigabitEthernet4\n no ip address\n shutdown\n negotiation auto\n no shutdown\n\
-          \ no mop sysid\n!\nrouter bgp 144\n bgp router-id 144.144.254.1\n bgp log-neighbor-changes\n\
+          \ no mop sysid\n!\nrouter bgp 144\n bgp router-id 144.144.255.1\n bgp log-neighbor-changes\n\
           \ no bgp default ipv4-unicast\n neighbor 2001:33:56:227::22 remote-as 3356\n\
           \ neighbor 2001:33:56:247::24 remote-as 3356\n neighbor 2001:DB8:7484::84\
           \ remote-as 144\n neighbor 33.56.227.22 remote-as 3356\n neighbor 33.56.247.24\
@@ -2379,7 +2379,7 @@ nodes:
           \ ipv4\n  network 144.144.0.0\n  network 144.144.255.1 mask 255.255.255.255\n\
           \  neighbor 33.56.227.22 activate\n  neighbor 33.56.247.24 activate\n  neighbor\
           \ 172.16.99.254 activate\n exit-address-family\n !\n address-family ipv6\n\
-          \  network 2001:144:144::/48\n  network 2001:144:144:255::254/128\n  neighbor\
+          \  network 2001:144:144::/48\n  network 2001:144:144:255::1/128\n  neighbor\
           \ 2001:33:56:227::22 activate\n  neighbor 2001:33:56:247::24 activate\n\
           \  neighbor 2001:DB8:7484::84 activate\n exit-address-family\n!\nno ip forward-protocol\
           \ nd\n!\nno ip http server\nno ip http secure-server\nip route 144.144.0.0\
@@ -2850,5 +2850,5 @@ lab:
     Features configured:
        * IGP IPv4 & IPv6 - IS-IS for AS1239, OSPFv2/OSPFv3 for AS3356
        * BGP IPv4 & IPv6 - AS109, AS1239, AS3356, AS144
-  title: s01ch04t01.00.MPLS.TE.START
+  title: s01ch05t01.00.MPLS.TE.START
   version: 0.2.2
