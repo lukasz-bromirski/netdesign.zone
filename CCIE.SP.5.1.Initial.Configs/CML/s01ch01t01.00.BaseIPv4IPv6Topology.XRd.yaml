@@ -1,0 +1,4431 @@
+annotations: []
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |2-
+
+          !! Building configuration...
+          !! IOS XR Configuration 26.1.1
+          !! Last configuration change at Sun Dec  6 19:45:09 2026 by cisco
+          !
+          hostname PE11
+          logging console disable
+          service timestamps log datetime msec
+          service timestamps debug datetime msec
+          domain name netdesign.zone
+          domain lookup disable
+          username cisco
+           group root-lr
+           group cisco-support
+           secret 10 $6$45E3c0/I/eJU8c0.$uj24eMHlJzibnzY5IuU6mVeiZ9vG5nu3gqqdt/d75aIgobDIF0fHCZjaYW5Manh4weF38UXAQADuVXXhjoZzB0
+          !
+          username admin
+           group root-lr
+           group cisco-support
+           secret 10 $6$o2gq5//fxFOT25/.$1A/gJqq.tV66ZEV52QwoSqwPkdqai0jsGluhTOVdnD38THyV2E75NN2SFlFHa1fDeBQV8RpgAeECzYSLsau.A0
+          !
+          username lab
+           group root-lr
+           group cisco-support
+           secret 10 $6$qx3tp/TFSRYL5p/.$z4gvVv0wA3LI79gTkjJ46Mg49MBrAfkfBZhfHiuzWoVClSuH7oR2re.TVBumA3mrhQ64.rdQZ8qOu4nsdTqG51
+          !
+          vrf MGMNT
+           rd 999:999
+           address-family ipv4 unicast
+           !
+           address-family ipv6 unicast
+           !
+          !
+          line template vty
+           timestamp disable
+           exec-timeout 0 0
+          !
+          line console
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          line default
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          icmp ipv4 rate-limit unreachable disable
+          interface Bundle-Ether1112
+           ipv4 address 12.39.12.11 255.255.255.0
+           ipv6 address fe80::11 link-local
+           ipv6 address 2001:12:39:12::11/64
+          !
+          interface Loopback0
+           ipv4 address 12.39.255.11 255.255.255.255
+           ipv6 address 2001:12:39:255::11/128
+          !
+          interface MgmtEth0/RP0/CPU0/0
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           bundle id 1112 mode active
+           load-interval 30
+          !
+          interface GigabitEthernet0/0/0/1
+           bundle id 1112 mode active
+           load-interval 30
+          !
+          interface GigabitEthernet0/0/0/2
+           ipv4 address 12.39.14.11 255.255.255.0
+           ipv6 address fe80::11 link-local
+           ipv6 address 2001:12:39:14::11/64
+           load-interval 30
+          !
+          interface GigabitEthernet0/0/0/3
+           ipv4 address 12.39.17.11 255.255.255.0
+           ipv6 address fe80::11 link-local
+           ipv6 address 2001:12:39:17::11/64
+           load-interval 30
+          !
+          interface GigabitEthernet0/0/0/4
+           ipv4 address 12.39.191.11 255.255.255.0
+           ipv6 address fe80::11 link-local
+           ipv6 address 2001:12:39:191::11/64
+           load-interval 30
+          !
+          interface GigabitEthernet0/0/0/5
+           ipv4 address 12.39.171.11 255.255.255.0
+           ipv6 address fe80::1 link-local
+           ipv6 address 2001:12:39:171::11/64
+           load-interval 30
+          !
+          interface GigabitEthernet0/0/0/6
+           ipv4 address 12.39.181.11 255.255.255.0
+           ipv6 address fe80::11 link-local
+           ipv6 address 2001:12:39:181::11/64
+           load-interval 30
+          !
+          interface GigabitEthernet0/0/0/7
+           shutdown
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: PE11
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -480
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: GigabitEthernet0/0/0/5
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: GigabitEthernet0/0/0/6
+        mac_address: null
+        type: physical
+        slot: 7
+      - id: i9
+        label: GigabitEthernet0/0/0/7
+        mac_address: null
+        type: physical
+        slot: 8
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |2-
+
+          !! Building configuration...
+          !! IOS XR Configuration 26.1.1
+          !! Last configuration change at Sun Dec  6 19:45:09 2026 by cisco
+          !
+          hostname P12
+          logging console disable
+          service timestamps log datetime msec
+          service timestamps debug datetime msec
+          domain name netdesign.zone
+          domain lookup disable
+          username cisco
+           group root-lr
+           group cisco-support
+           secret 10 $6$bNOVe0aKce3e8e0.$Jo9/kO60mDKvFkScsjPCn.YHcsFAkLzfmDcQDEo0PP83IwwY1DefaFSMfob4DwN040Oku2ESNMutU2Ubgm0WH.
+          !
+          username admin
+           group root-lr
+           group cisco-support
+           secret 10 $6$6kcHA1Au2nClAA1.$jlI9ikopggi8muNE3mxIWP.e9zudmhXHn9OHy/726GITlwAWVVN.n/ykq4.istoyd6xQZKhaQ/iMynnNaSfSz0
+          !
+          username lab
+           group root-lr
+           group cisco-support
+           secret 10 $6$I6V8X0GcmceA8X0.$Mt0RCxNbmFWZk2I9EGoFoodvlNOFQHVCXZcwA0EDhPOIEAwEt2V1j.kjbc96bPe6lq8ryuCpUCH/PfIbFP2ug/
+          !
+          vrf MGMNT
+           rd 999:999
+           address-family ipv4 unicast
+           !
+           address-family ipv6 unicast
+           !
+          !
+          line template vty
+           timestamp disable
+           exec-timeout 0 0
+          !
+          line console
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          line default
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          icmp ipv4 rate-limit unreachable disable
+          interface Bundle-Ether1112
+           ipv4 address 12.39.12.12 255.255.255.0
+           ipv6 address fe80::12 link-local
+           ipv6 address 2001:12:39:12::12/64
+          !
+          interface Loopback0
+           ipv4 address 12.39.255.12 255.255.255.255
+           ipv6 address 2001:12:39:255::12/128
+          !
+          interface MgmtEth0/RP0/CPU0/0
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           bundle id 1112 mode active
+          !
+          interface GigabitEthernet0/0/0/1
+           bundle id 1112 mode active
+          !
+          interface GigabitEthernet0/0/0/2
+           ipv4 address 12.39.23.12 255.255.255.0
+           ipv6 address fe80::12 link-local
+           ipv6 address 2001:12:39:23::12/64
+          !
+          interface GigabitEthernet0/0/0/3
+           ipv4 address 12.39.25.12 255.255.255.0
+           ipv6 address fe80::12 link-local
+           ipv6 address 2001:12:39:25::12/64
+          !
+          interface GigabitEthernet0/0/0/4
+           ipv4 address 12.39.27.12 255.255.255.0
+           ipv6 address fe80::12 link-local
+           ipv6 address 2001:12:39:27::12/64
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: P12
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -240
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |2-
+
+          !! Building configuration...
+          !! IOS XR Configuration 26.1.1
+          !! Last configuration change at Sun Dec  6 19:45:09 2026 by cisco
+          !
+          hostname P17
+          logging console disable
+          service timestamps log datetime msec
+          service timestamps debug datetime msec
+          domain name netdesign.zone
+          domain lookup disable
+          username cisco
+           group root-lr
+           group cisco-support
+           secret 10 $6$WF9hy/oGfTou5y/.$WeOWGmjobUOKNsV4xbFY3ZfWXEWo74kKj.OqvnDOZrX4rCtLoNcAvhn13tmO.p1x/JDHHyxfMpbQNcL7k7Ea7/
+          !
+          username admin
+           group root-lr
+           group cisco-support
+           secret 10 $6$qDyWa/XjcN9O4a/.$eGMd8lPxTkqTtab8Tpzaxa9LL/zTVIZPBa2TIwRLnyACWxOpUpz77a.PjmUFjA4K03GYhqrn5SUVVCBdDjuQ91
+          !
+          username lab
+           group root-lr
+           group cisco-support
+           secret 10 $6$GyH3RzIF5Jo/R...$fQil6wDjZWJ/5eIrmebw9xaaf8UwLKVdlSsfmIKBBbqQHquNqUzfujwYptEiV7aT5uWK0mxGwEdG0zSdE7rqW.
+          !
+          vrf MGMNT
+           rd 999:999
+           address-family ipv4 unicast
+           !
+           address-family ipv6 unicast
+           !
+          !
+          line template vty
+           timestamp disable
+           exec-timeout 0 0
+          !
+          line console
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          line default
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          icmp ipv4 rate-limit unreachable disable
+          interface Loopback0
+           ipv4 address 12.39.255.17 255.255.255.255
+           ipv6 address 2001:12:39:255::17/128
+          !
+          interface MgmtEth0/RP0/CPU0/0
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           ipv4 address 12.39.171.17 255.255.255.0
+           ipv6 address fe80::17 link-local
+           ipv6 address 2001:12:39:171::17/64
+          !
+          interface GigabitEthernet0/0/0/1
+           ipv4 address 12.39.178.17 255.255.255.0
+           ipv6 address fe80::17 link-local
+           ipv6 address 2001:12:39:178::17/64
+          !
+          interface GigabitEthernet0/0/0/2
+           ipv4 address 12.39.17.17 255.255.255.0
+           ipv6 address fe80::17 link-local
+           ipv6 address 2001:12:39:17::17/64
+          !
+          interface GigabitEthernet0/0/0/3
+           ipv4 address 12.39.47.17 255.255.255.0
+           ipv6 address fe80::17 link-local
+           ipv6 address 2001:12:39:47::17/64
+          !
+          interface GigabitEthernet0/0/0/4
+           ipv4 address 12.39.27.17 255.255.255.0
+           ipv6 address fe80::17 link-local
+           ipv6 address 2001:12:39:27::17/64
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: P17
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -360
+    y: 160
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |2-
+
+          !! Building configuration...
+          !! IOS XR Configuration 26.1.1
+          !! Last configuration change at Sun Dec  6 19:45:09 2026 by cisco
+          !
+          hostname P18
+          logging console disable
+          service timestamps log datetime msec
+          service timestamps debug datetime msec
+          domain name netdesign.zone
+          domain lookup disable
+          username cisco
+           group root-lr
+           group cisco-support
+           secret 10 $6$qD/RzHErDox1z...$2sP8P7N8l2JpjL3Vd2Vo/qcrrZnCu4oj/Yffh2HSn4fcCPtbhWDSepGXTM/1CdW2YdUchlZZgyRkNYwrAQ46N.
+          !
+          username admin
+           group root-lr
+           group cisco-support
+           secret 10 $6$hTy7e/bTWObc4e/.$Hjh0EgDD9glD0EMC4lT0P9L4l9G/2F50NXIh8Ssw.G01GYWED2wu0AsXkmDlzLWzmztiQRH.0Duq9u2eTwRqN0
+          !
+          username lab
+           group root-lr
+           group cisco-support
+           secret 10 $6$1bAEn71oA.B1n...$IJOzDQbCTcMn.Bf73Nt1tJ6YSv1cZ6Y3nEiSyj8BLweWwtX4xAnFxjm.wwm8os8/qCoAfi8ndI7B9q7Lj/aO00
+          !
+          vrf MGMNT
+           rd 999:999
+           address-family ipv4 unicast
+           !
+           address-family ipv6 unicast
+           !
+          !
+          address-family ipv4 unicast
+          !
+          address-family ipv6 unicast
+          !
+          line template vty
+           timestamp disable
+           exec-timeout 0 0
+          !
+          line console
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          line default
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          icmp ipv4 rate-limit unreachable disable
+          call-home
+           contact smart-licensing
+           profile CiscoTAC-1
+            destination transport-method email disable
+            destination transport-method http
+           !
+          !
+          interface Loopback0
+           ipv4 address 12.39.255.18 255.255.255.255
+           ipv6 address 2001:12:39:255::18/128
+          !
+          interface MgmtEth0/RP0/CPU0/0
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           ipv4 address 12.39.171.18 255.255.255.0
+           ipv6 address fe80::18 link-local
+           ipv6 address 2001:12:39:171::18/64
+          !
+          interface GigabitEthernet0/0/0/1
+           ipv4 address 12.39.178.18 255.255.255.0
+           ipv6 address fe80::18 link-local
+           ipv6 address 2001:12:39:178::18/64
+          !
+          interface GigabitEthernet0/0/0/2
+           ipv4 address 12.39.68.18 255.255.255.0
+           ipv6 address fe80::18 link-local
+           ipv6 address 2001:12:39:68::18/64
+          !
+          interface GigabitEthernet0/0/0/3
+           ipv4 address 12.39.38.18 255.255.255.0
+           ipv6 address fe80::18 link-local
+           ipv6 address 2001:12:39:38::18/64
+          !
+          interface GigabitEthernet0/0/0/4
+           ipv4 address 12.39.58.18 255.255.255.0
+           ipv6 address fe80::18 link-local
+           ipv6 address 2001:12:39:58::18/64
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: P18
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -120
+    y: 160
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |2-
+
+          !! Building configuration...
+          !! IOS XR Configuration 26.1.1
+          !! Last configuration change at Sun Dec  6 19:45:09 2026 by cisco
+          !
+          hostname P15
+          logging console disable
+          service timestamps log datetime msec
+          service timestamps debug datetime msec
+          domain name netdesign.zone
+          domain lookup disable
+          username cisco
+           group root-lr
+           group cisco-support
+           secret 10 $6$63G0.0VY.U7.6.0.$UPIPKrS8hevNE9SbFGaJIA6maazuKbPls1UmIsMVYhujZfNYguyvUOourMcoN9KWLCYNCqXcw7V1HgnrQZS3/1
+          !
+          username admin
+           group root-lr
+           group cisco-support
+           secret 10 $6$HHpx5/IRzFrT25/.$pVA7IM0k6/TVzFe9nmviEPUVZfBsTzCLw/dvvsfRGd8Ad8IbWoKjVjC9OnhoIOsq9jut3NvJ89Ez9c4Z7EPGK0
+          !
+          username lab
+           group root-lr
+           group cisco-support
+           secret 10 $6$u/YEb1.7ot0RCb1.$3xfWfZYeD0p31MVaJ4zDI3GGyJGosszkUN9DAmJM7cdch4B0FwtDwWAUvLwHY1EahF16c40aOV3a30.zFI0l..
+          !
+          vrf MGMNT
+           rd 999:999
+           address-family ipv4 unicast
+           !
+           address-family ipv6 unicast
+           !
+          !
+          address-family ipv4 unicast
+          !
+          address-family ipv6 unicast
+          !
+          line template vty
+           timestamp disable
+           exec-timeout 0 0
+          !
+          line console
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          line default
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          icmp ipv4 rate-limit unreachable disable
+          interface Bundle-Ether1516
+           ipv4 address 12.39.56.15 255.255.255.0
+           ipv6 address fe80::15 link-local
+           ipv6 address 2001:12:39:56::15/64
+          !
+          interface Loopback0
+           ipv4 address 12.39.255.15 255.255.255.255
+           ipv6 address 2001:12:39:255::15/128
+          !
+          interface MgmtEth0/RP0/CPU0/0
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           bundle id 1516 mode active
+          !
+          interface GigabitEthernet0/0/0/1
+           bundle id 1516 mode active
+          !
+          interface GigabitEthernet0/0/0/2
+           ipv4 address 12.39.45.15 255.255.255.0
+           ipv6 address fe80::15 link-local
+           ipv6 address 2001:12:39:45::15/64
+          !
+          interface GigabitEthernet0/0/0/3
+           ipv4 address 12.39.25.15 255.255.255.0
+           ipv6 address fe80::15 link-local
+           ipv6 address 2001:12:39:25::15/64
+          !
+          interface GigabitEthernet0/0/0/4
+           ipv4 address 12.39.58.15 255.255.255.0
+           ipv6 address fe80::15 link-local
+           ipv6 address 2001:12:39:58::15/64
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: P15
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -240
+    y: 320
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |2-
+
+          !! Building configuration...
+          !! IOS XR Configuration 26.1.1
+          !! Last configuration change at Sun Dec  6 19:45:09 2026 by cisco
+          !
+          hostname PE16
+          logging console disable
+          service timestamps log datetime msec
+          service timestamps debug datetime msec
+          domain name netdesign.zone
+          domain lookup disable
+          username cisco
+           group root-lr
+           group cisco-support
+           secret 10 $6$J6CrmWnhAQ91m...$8mdzTR86hs2nTN24hBOBlOTmMQZ.GWWOSgJ.7IPDKk6HazcXcJEw7LhcOZ618vjTKmfTyrbNYySx9uTHqqC33/
+          !
+          username admin
+           group root-lr
+           group cisco-support
+           secret 10 $6$quDUvy1sC.i1v...$llc2XrPVj2su4j.HxpEZJGW5kR6HJeoGeYLB2lq6MZO.tCSIzBMmiSZILVmTEOQ24S5ZJfKlKDzxzRfdSirZs1
+          !
+          username lab
+           group root-lr
+           group cisco-support
+           secret 10 $6$SZfTC0tubXyt6C0.$2.SEfegnTrPnBXr8BdLCh3Wo8XgmyF4MfzrgmKgS0HTCislhm6yFUulMuQ0wTXOYyWQIOhyQ7WD4iAlDE1ICs1
+          !
+          vrf MGMNT
+           rd 999:999
+           address-family ipv4 unicast
+           !
+           address-family ipv6 unicast
+           !
+          !
+          line console
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          line default
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          icmp ipv4 rate-limit unreachable disable
+          interface Bundle-Ether1516
+           ipv4 address 12.39.56.16 255.255.255.0
+           ipv6 address fe80::16 link-local
+           ipv6 address 2001:12:39:56::16/64
+          !
+          interface Loopback0
+           ipv4 address 12.39.255.16 255.255.255.255
+           ipv6 address 2001:12:39:255::16/128
+          !
+          interface MgmtEth0/RP0/CPU0/0
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           bundle id 1516 mode active
+          !
+          interface GigabitEthernet0/0/0/1
+           bundle id 1516 mode active
+          !
+          interface GigabitEthernet0/0/0/2
+           ipv4 address 12.39.36.16 255.255.255.0
+           ipv6 address fe80::16 link-local
+           ipv6 address 2001:12:39:36::16/64
+          !
+          interface GigabitEthernet0/0/0/3
+           ipv4 address 12.39.68.16 255.255.255.0
+           ipv6 address fe80::16 link-local
+           ipv6 address 2001:12:39:68::16/64
+          !
+          interface GigabitEthernet0/0/0/4
+           ipv4 address 12.39.162.16 255.255.255.0
+           ipv6 address fe80::16 link-local
+           ipv6 address 2001:12:39:162::16/64
+          !
+          interface GigabitEthernet0/0/0/5
+           ipv4 address 33.56.162.16 255.255.255.0
+           ipv6 address fe80::16 link-local
+           ipv6 address 2001:33:56:162::16/64
+          !
+          interface GigabitEthernet0/0/0/6
+           ipv4 address 12.39.167.16 255.255.255.0
+           ipv6 address fe80::16 link-local
+           ipv6 address 2001:12:39:167::16/64
+          !
+          interface GigabitEthernet0/0/0/7
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/8
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/9
+           shutdown
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: PE16
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 320
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: GigabitEthernet0/0/0/5
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: GigabitEthernet0/0/0/6
+        mac_address: null
+        type: physical
+        slot: 7
+      - id: i9
+        label: GigabitEthernet0/0/0/7
+        mac_address: null
+        type: physical
+        slot: 8
+      - id: i10
+        label: GigabitEthernet0/0/0/8
+        mac_address: null
+        type: physical
+        slot: 9
+      - id: i11
+        label: GigabitEthernet0/0/0/9
+        mac_address: null
+        type: physical
+        slot: 10
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |2-
+
+          !! Building configuration...
+          !! IOS XR Configuration 26.1.1
+          !! Last configuration change at Sun Dec  6 19:45:09 2026 by cisco
+          !
+          hostname PE21
+          logging console disable
+          service timestamps log datetime msec
+          service timestamps debug datetime msec
+          domain name netdesign.zone
+          domain lookup disable
+          username cisco
+           group root-lr
+           group cisco-support
+           secret 10 $6$JXiTM1cv5qyVBM1.$qe4EO99OxxqnwhMKAweJmd9YViwMDo.lDhxoZx2CIT7hVws6IzFcs/HuE4G8Xd/PAdJYu.fUAZ582EAeWkvG20
+          !
+          username admin
+           group root-lr
+           group cisco-support
+           secret 10 $6$uI9EQp025.l/Q...$P8m2ItfzXvgO.FXiCElxWRx9R2l5a8EmT/lBZPaxD7mTv2gSrTMcDgsZvVmIl5M1.lCONPy5HKMyu0dASJNU7.
+          !
+          username lab
+           group root-lr
+           group cisco-support
+           secret 10 $6$rESkI0Y5AZ/H7I0.$AJnoGaYQZuOlfmY851tS74Rz8XXY6qXkuY0MPYsbbvAznFelVRDnn6EncUAKWnr42/GZ1Rui3rauojYhWSode.
+          !
+          vrf MGMNT
+           rd 999:999
+           address-family ipv4 unicast
+           !
+           address-family ipv6 unicast
+           !
+          !
+          line template vty
+           timestamp disable
+           exec-timeout 0 0
+          !
+          line console
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          line default
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          icmp ipv4 rate-limit unreachable disable
+          interface Loopback0
+           ipv4 address 33.56.255.21 255.255.255.255
+           ipv6 address 2001:33:56:255::21/128
+          !
+          interface MgmtEth0/RP0/CPU0/0
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           ipv4 address 33.56.12.21 255.255.255.0
+           ipv6 address fe80::21 link-local
+           ipv6 address 2001:33:56:12::21/64
+          !
+          interface GigabitEthernet0/0/0/1
+           ipv4 address 33.56.13.21 255.255.255.0
+           ipv6 address fe80::21 link-local
+           ipv6 address 2001:33:56:13::21/64
+          !
+          interface GigabitEthernet0/0/0/2
+           ipv4 address 33.56.15.21 255.255.255.0
+           ipv6 address fe80::21 link-local
+           ipv6 address 2001:33:56:15::21/64
+          !
+          interface GigabitEthernet0/0/0/3
+           ipv4 address 33.56.217.21 255.255.255.0
+           ipv6 address fe80::21 link-local
+           ipv6 address 2001:33:56:217::21/64
+          !
+          interface GigabitEthernet0/0/0/4
+           ipv4 address 12.39.132.21 255.255.255.0
+           ipv6 address fe80::21 link-local
+           ipv6 address 2001:12:39:132::21/64
+          !
+          interface GigabitEthernet0/0/0/5
+           ipv4 address 33.56.162.21 255.255.255.0
+           ipv6 address fe80::21 link-local
+           ipv6 address 2001:33:56:162::21/64
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: PE21
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 280
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: GigabitEthernet0/0/0/5
+        mac_address: null
+        type: physical
+        slot: 6
+  - boot_disk_size: null
+    configuration:
+      - name: first-boot.cfg
+        content: |2-
+
+          !! Building configuration...
+          !! IOS XR Configuration 26.1.1
+          !! Last configuration change at Sun Dec  6 19:45:09 2026 by cisco
+          !
+          hostname PE24
+          logging console disable
+          service timestamps log datetime msec
+          service timestamps debug datetime msec
+          domain name netdesign.zone
+          domain lookup disable
+          username cisco
+           group root-lr
+           group cisco-support
+           secret 10 $6$A3Ixp0/JThpL9p0.$zTySgWRIxjTVgClZ4JsOBNFUJvo6/QtckOT/mSruEIJj8A.m989wUndHz.s7b0agrSq3gF8DJ3781uImxQggx1
+          !
+          username admin
+           group root-lr
+           group cisco-support
+           secret 10 $6$m5UHl//sIQC35l/.$nNTL77LeqttxEbo0cK8m.4mhPA.EVfmJOkVsma5clSg.7Mo1FYehDKK//wr8gl5LlVkMgveJP61BL4AEiubov/
+          !
+          username lab
+           group root-lr
+           group cisco-support
+           secret 10 $6$0R8VybGcD2u1y...$fPrP1UR1afuHZIBnXpZ5wCRK2nVWYFAwFvxvdz1s9RbCpSbPzZsCNpe1NBWPIAgJx5bZbB1Sxx/lqUZrAX3xl1
+          !
+          vrf MGMNT
+           rd 999:999
+           address-family ipv4 unicast
+           !
+           address-family ipv6 unicast
+           !
+          !
+          line template vty
+           timestamp disable
+           exec-timeout 0 0
+          !
+          line console
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          line default
+           timestamp disable
+           exec-timeout 0 0
+           absolute-timeout 0
+           session-timeout 0
+          !
+          icmp ipv4 rate-limit unreachable disable
+          interface Loopback0
+           ipv4 address 33.56.255.24 255.255.255.255
+           ipv6 address 2001:33:56:255::24/128
+          !
+          interface MgmtEth0/RP0/CPU0/0
+           shutdown
+          !
+          interface GigabitEthernet0/0/0/0
+           ipv4 address 33.56.34.24 255.255.255.0
+           ipv6 address fe80::24 link-local
+           ipv6 address 2001:33:56:34::24/64
+          !
+          interface GigabitEthernet0/0/0/1
+           ipv4 address 33.56.24.24 255.255.255.0
+           ipv6 address fe80::24 link-local
+           ipv6 address 2001:33:56:24::24/64
+          !
+          interface GigabitEthernet0/0/0/2
+           ipv4 address 33.56.45.24 255.255.255.0
+           ipv6 address fe80::24 link-local
+           ipv6 address 2001:33:56:45::24/64
+          !
+          interface GigabitEthernet0/0/0/3
+           ipv4 address 33.56.247.24 255.255.255.0
+           ipv6 address fe80::24 link-local
+           ipv6 address 2001:33:56:247::24/64
+          !
+          interface GigabitEthernet0/0/0/4
+           ipv4 address 33.56.248.24 255.255.255.0
+           ipv6 address fe80::24 link-local
+           ipv6 address 2001:33:56:248::24/64
+          !
+          interface GigabitEthernet0/0/0/5
+           ipv4 address 33.56.249.24 255.255.255.0
+           ipv6 address fe80::24 link-local
+           ipv6 address 2001:33:56:249::24/64
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n7
+    image_definition: null
+    label: PE24
+    node_definition: xrd
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 600
+    y: 320
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: MgmtEth0/RP0/CPU0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/0/0/0
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/0/0/1
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/0/0/2
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet0/0/0/3
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet0/0/0/4
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: GigabitEthernet0/0/0/5
+        mac_address: null
+        type: physical
+        slot: 6
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 5346 bytes\n\
+          !\n! Last configuration change at 19:36:45 UTC Sun Dec 6 2026\n!\nversion\
+          \ 17.3\nservice timestamps debug datetime msec\nservice timestamps log datetime\
+          \ msec\n! Call-home is enabled by Smart-Licensing.\nservice call-home\n\
+          platform qfp utilization monitor load 80\nplatform punt-keepalive disable-kernel-core\n\
+          platform console serial\n!\nhostname PE13\n!\nboot-start-marker\nboot-end-marker\n\
+          !\nno shell processing\n!\nvrf definition MGMNT\n rd 999:999\n !\n address-family\
+          \ ipv4\n exit-address-family\n !\n address-family ipv6\n exit-address-family\n\
+          !\nno logging console\nenable password cisco\n!\nno aaa new-model\nip icmp\
+          \ rate-limit unreachable 1\n!\n!\n!\n!\n!\n!\n!\nno ip domain lookup\nip\
+          \ domain name netdesign.zone\n!\n!\n!\nlogin on-success log\nipv6 unicast-routing\n\
+          !\n!\n!\n!\n!\n!\n!\nsubscriber templating\n!\n!\n!\n!\n!\n!\nmultilink\
+          \ bundle-name authenticated\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          !\ncrypto pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check\
+          \ crl\n!\n!\ncrypto pki certificate chain SLA-TrustPoint\n certificate ca\
+          \ 01\n  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030\n\
+          \  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363\n\
+          \  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934\n\
+          \  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305\n\
+          \  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720\n\
+          \  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030\n\
+          \  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D\n\
+          \  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520\n\
+          \  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE\n\
+          \  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC\n\
+          \  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188\n\
+          \  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7\n\
+          \  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191\n\
+          \  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44\n\
+          \  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201\n\
+          \  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85\n\
+          \  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500\n\
+          \  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905\n\
+          \  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B\n\
+          \  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8\n\
+          \  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C\n\
+          \  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B\n\
+          \  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678\n\
+          \  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB\n\
+          \  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0\n\
+          \  D697DF7F 28\n  \tquit\n!\nlicense udi pid CSR1000V sn 9Z5MNAK8U3Y\nlicense\
+          \ boot level ax\ndiagnostic bootup level minimal\nmemory free low-watermark\
+          \ processor 71465\n!\n!\nspanning-tree extend system-id\n!\nusername cisco\
+          \ privilege 15 password 0 cisco\n!\nredundancy\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ninterface Loopback0\n\
+          \ ip address 12.39.255.13 255.255.255.255\n ipv6 address 2001:12:39:255::13/128\n\
+          !\ninterface GigabitEthernet1\n ip address 12.39.23.13 255.255.255.0\n negotiation\
+          \ auto\n ipv6 address FE80::13 link-local\n ipv6 address 2001:12:39:23::13/64\n\
+          \ no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet2\n ip address\
+          \ 12.39.36.13 255.255.255.0\n negotiation auto\n ipv6 address FE80::13 link-local\n\
+          \ ipv6 address 2001:12:39:36::13/64\n no mop enabled\n no mop sysid\n!\n\
+          interface GigabitEthernet3\n ip address 12.39.38.13 255.255.255.0\n negotiation\
+          \ auto\n ipv6 address FE80::13 link-local\n ipv6 address 2001:12:39:38::13/64\n\
+          \ no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet4\n ip address\
+          \ 12.39.132.13 255.255.255.0\n negotiation auto\n ipv6 address FE80::13\
+          \ link-local\n ipv6 address 2001:12:39:132::13/64\n no mop enabled\n no\
+          \ mop sysid\n!\ninterface GigabitEthernet5\n ip address 33.56.132.13 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::13 link-local\n ipv6 address 2001:33:56:132::13/64\n\
+          \ no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet6\n ip address\
+          \ 12.39.138.13 255.255.255.0\n negotiation auto\n ipv6 address FE80::13\
+          \ link-local\n ipv6 address 2001:12:39:138::13/64\n no mop enabled\n no\
+          \ mop sysid\n!\ninterface GigabitEthernet7\n no ip address\n shutdown\n\
+          \ negotiation auto\n no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet8\n\
+          \ no ip address\n shutdown\n negotiation auto\n no mop enabled\n no mop\
+          \ sysid\n!\ninterface GigabitEthernet9\n no ip address\n shutdown\n negotiation\
+          \ auto\n no mop enabled\n no mop sysid\n!\nno ip forward-protocol nd\nno\
+          \ ip http server\nno ip http secure-server\n!\n!\n!\n!\n!\n!\n!\n!\ncontrol-plane\n\
+          !\n!\n!\n!\n!\n!\nline con 0\n exec-timeout 0 0\n privilege level 15\n password\
+          \ cisco\n logging synchronous\n stopbits 1\nline vty 0 4\n exec-timeout\
+          \ 0 0\n password cisco\n login local\n transport input telnet ssh\n!\ncall-home\n\
+          \ ! If contact email address in call-home is configured as sch-smart-licensing@cisco.com\n\
+          \ ! the email address configured in Cisco Smart License Portal will be used\
+          \ as contact email address to send SCH notifications.\n contact-email-addr\
+          \ sch-smart-licensing@cisco.com\n profile \"CiscoTAC-1\"\n  active\n  destination\
+          \ transport-method http\n!\n!\n!\n!\n!\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n8
+    image_definition: csr1000v-17-03-06
+    label: PE13
+    node_definition: csr1000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet5
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet6
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: GigabitEthernet7
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: GigabitEthernet8
+        mac_address: null
+        type: physical
+        slot: 7
+      - id: i9
+        label: GigabitEthernet9
+        mac_address: null
+        type: physical
+        slot: 8
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 5185 bytes\n\
+          !\n! Last configuration change at 19:36:45 UTC Sun Dec 6 2026\n!\nversion\
+          \ 17.3\nservice timestamps debug datetime msec\nservice timestamps log datetime\
+          \ msec\n! Call-home is enabled by Smart-Licensing.\nservice call-home\n\
+          platform qfp utilization monitor load 80\nplatform punt-keepalive disable-kernel-core\n\
+          platform console serial\n!\nhostname PE14\n!\nboot-start-marker\nboot-end-marker\n\
+          !\n!\nno logging console\nenable password cisco\n!\nno aaa new-model\nip\
+          \ icmp rate-limit unreachable 1\n!\n!\n!\n!\n!\n!\n!\nno ip domain lookup\n\
+          ip domain name netdesign.zone\n!\n!\n!\nlogin on-success log\nipv6 unicast-routing\n\
+          !\n!\n!\n!\n!\n!\n!\nsubscriber templating\n!\n!\n!\n!\n!\n!\nmultilink\
+          \ bundle-name authenticated\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          !\ncrypto pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check\
+          \ crl\n!\n!\ncrypto pki certificate chain SLA-TrustPoint\n certificate ca\
+          \ 01\n  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030\n\
+          \  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363\n\
+          \  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934\n\
+          \  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305\n\
+          \  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720\n\
+          \  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030\n\
+          \  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D\n\
+          \  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520\n\
+          \  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE\n\
+          \  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC\n\
+          \  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188\n\
+          \  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7\n\
+          \  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191\n\
+          \  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44\n\
+          \  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201\n\
+          \  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85\n\
+          \  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500\n\
+          \  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905\n\
+          \  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B\n\
+          \  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8\n\
+          \  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C\n\
+          \  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B\n\
+          \  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678\n\
+          \  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB\n\
+          \  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0\n\
+          \  D697DF7F 28\n  \tquit\n!\nlicense udi pid CSR1000V sn 9HE638N5K8V\ndiagnostic\
+          \ bootup level minimal\nmemory free low-watermark processor 71465\n!\n!\n\
+          spanning-tree extend system-id\n!\nusername cisco privilege 15 password\
+          \ 0 cisco\n!\nredundancy\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\ninterface Loopback0\n ip address 12.39.255.14\
+          \ 255.255.255.255\n ipv6 address 2001:12:39:255::14/128\n!\ninterface GigabitEthernet1\n\
+          \ ip address 12.39.45.14 255.255.255.0\n load-interval 30\n negotiation\
+          \ auto\n ipv6 address FE80::14 link-local\n ipv6 address 2001:12:39:45::14/64\n\
+          \ no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet2\n ip address\
+          \ 12.39.14.14 255.255.255.0\n load-interval 30\n negotiation auto\n ipv6\
+          \ address FE80::14 link-local\n ipv6 address 2001:12:39:14::14/64\n no mop\
+          \ enabled\n no mop sysid\n!\ninterface GigabitEthernet3\n ip address 12.39.47.14\
+          \ 255.255.255.0\n load-interval 30\n negotiation auto\n ipv6 address FE80::14\
+          \ link-local\n ipv6 address 2001:12:39:47::14/64\n no mop enabled\n no mop\
+          \ sysid\n!\ninterface GigabitEthernet4\n ip address 12.39.148.14 255.255.255.0\n\
+          \ load-interval 30\n negotiation auto\n ipv6 address FE80::14 link-local\n\
+          \ ipv6 address 2001:12:39:148::14/64\n no mop enabled\n no mop sysid\n!\n\
+          interface GigabitEthernet5\n ip address 12.39.147.14 255.255.255.0\n load-interval\
+          \ 30\n negotiation auto\n ipv6 address FE80::14 link-local\n ipv6 address\
+          \ 2001:12:39:147::14/64\n no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet6\n\
+          \ ip address 12.39.149.14 255.255.255.0\n load-interval 30\n negotiation\
+          \ auto\n ipv6 address FE80::14 link-local\n ipv6 address 2001:12:39:149::14/64\n\
+          \ no mop enabled\n no mop sysid\n!\ninterface GigabitEthernet7\n no ip address\n\
+          \ shutdown\n negotiation auto\n no mop enabled\n no mop sysid\n!\ninterface\
+          \ GigabitEthernet8\n no ip address\n shutdown\n negotiation auto\n no mop\
+          \ enabled\n no mop sysid\n!\nno ip forward-protocol nd\nno ip http server\n\
+          no ip http secure-server\n!\n!\n!\n!\n!\n!\n!\n!\ncontrol-plane\n!\n!\n\
+          !\n!\n!\n!\nline con 0\n exec-timeout 0 0\n privilege level 15\n password\
+          \ cisco\n logging synchronous\n stopbits 1\nline vty 0 4\n exec-timeout\
+          \ 0 0\n password cisco\n login local\n transport input telnet ssh\n!\ncall-home\n\
+          \ ! If contact email address in call-home is configured as sch-smart-licensing@cisco.com\n\
+          \ ! the email address configured in Cisco Smart License Portal will be used\
+          \ as contact email address to send SCH notifications.\n contact-email-addr\
+          \ sch-smart-licensing@cisco.com\n profile \"CiscoTAC-1\"\n  active\n  destination\
+          \ transport-method http\n!\n!\n!\n!\n!\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n9
+    image_definition: csr1000v-17-03-06
+    label: PE14
+    node_definition: csr1000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -480
+    y: 320
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet5
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet6
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: GigabitEthernet7
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: GigabitEthernet8
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 5031 bytes\n\
+          !\n! Last configuration change at 19:36:46 UTC Sun Dec 6 2026\n!\nversion\
+          \ 17.16\nservice timestamps debug datetime msec\nservice timestamps log\
+          \ datetime msec\nplatform qfp utilization monitor load 80\nplatform sslvpn\
+          \ use-pd\nplatform console serial\n!\nhostname PE22\n!\nboot-start-marker\n\
+          boot-end-marker\n!\n!\nvrf definition MGMNT\n rd 999:999\n !\n address-family\
+          \ ipv4\n exit-address-family\n !\n address-family ipv6\n exit-address-family\n\
+          !\nno logging console\nno aaa new-model\n!\n!\n!\n!\n!\nip icmp rate-limit\
+          \ unreachable 1\n!\n!\n!\n!\n!\n!\n!\nno ip domain lookup\nip domain name\
+          \ netdesign.zone\n!\n!\n!\nlogin on-success log\n!\n!\nsubscriber templating\n\
+          ipv6 unicast-routing\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ncrypto\
+          \ pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check crl\n\
+          \ hash sha512\n!\n!\ncrypto pki certificate chain SLA-TrustPoint\n certificate\
+          \ ca 01\n  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101\
+          \ 0B050030\n  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317\
+          \ 43697363\n  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533\
+          \ 30313934\n  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355\
+          \ 040A1305\n  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73\
+          \ 696E6720\n  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382\
+          \ 010F0030\n  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1\
+          \ F1EFF64D\n  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388\
+          \ 8A38E520\n  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7\
+          \ D8F256EE\n  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F\
+          \ EA2956AC\n  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF\
+          \ 58BD7188\n  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B\
+          \ 42C68BB7\n  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8\
+          \ 8F27D191\n  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368\
+          \ 95135E44\n  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04\
+          \ 04030201\n  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604\
+          \ 1449DC85\n  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01\
+          \ 010B0500\n  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78\
+          \ 240DA905\n  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1\
+          \ 6C9E3D8B\n  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146\
+          \ 8DFC66A8\n  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2\
+          \ 55A9232C\n  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49\
+          \ 1765308B\n  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69\
+          \ 39F08678\n  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD\
+          \ 230E3AFB\n  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F\
+          \ 719BB2F0\n  D697DF7F 28\n  \tquit\n!\n!\n!\n!\n!\n!\n!\n!\n!\nlicense\
+          \ udi pid C8000V sn 94O06Q8AK6T\nlicense boot level network-advantage addon\
+          \ dna-advantage\nmemory free low-watermark processor 63718\ndiagnostic bootup\
+          \ level minimal\n!\n!\nspanning-tree extend system-id\n!\nenable password\
+          \ cisco\n!\nusername cisco privilege 15 password 0 cisco\n!\nredundancy\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          !\n!\ninterface Loopback0\n ip address 33.56.255.22 255.255.255.255\n ipv6\
+          \ address 2001:33:56:255::22/128\n!\ninterface GigabitEthernet1\n ip address\
+          \ 33.56.12.22 255.255.255.0\n negotiation auto\n ipv6 address FE80::22 link-local\n\
+          \ ipv6 address 2001:33:56:12::22/64\n!\ninterface GigabitEthernet2\n ip\
+          \ address 33.56.24.22 255.255.255.0\n negotiation auto\n ipv6 address FE80::22\
+          \ link-local\n ipv6 address 2001:33:56:24::22/64\n!\ninterface GigabitEthernet3\n\
+          \ ip address 33.56.25.22 255.255.255.0\n negotiation auto\n ipv6 address\
+          \ FE80::22 link-local\n ipv6 address 2001:33:56:25::22/64\n!\ninterface\
+          \ GigabitEthernet4\n ip address 33.56.229.22 255.255.255.0\n negotiation\
+          \ auto\n ipv6 address FE80::22 link-local\n ipv6 address 2001:33:56:229::22/64\n\
+          !\ninterface GigabitEthernet5\n ip address 33.56.227.22 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::22 link-local\n ipv6 address 2001:33:56:227::22/64\n\
+          !\ninterface GigabitEthernet6\n ip address 33.56.228.22 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::22 link-local\n ipv6 address 2001:33:56:228::22/64\n\
+          !\nno ip forward-protocol nd\nip forward-protocol udp\n!\nno ip http server\n\
+          no ip http secure-server\nip ssh bulk-mode 131072\n!\n!\n!\n!\ncontrol-plane\n\
+          !\n!\nmgcp behavior rsip-range tgcp-only\nmgcp behavior comedia-role none\n\
+          mgcp behavior comedia-check-media-src disable\nmgcp behavior comedia-sdp-force\
+          \ disable\n!\nmgcp profile default\n!\n!\n!\n!\n!\n!\nline con 0\n exec-timeout\
+          \ 0 0\n privilege level 15\n password cisco\n logging synchronous\n stopbits\
+          \ 1\nline aux 0\nline vty 0 4\n exec-timeout 0 0\n privilege level 15\n\
+          \ password cisco\n login local\n length 0\n transport input telnet ssh\n\
+          !\ncall-home\n ! If contact email address in call-home is configured as\
+          \ sch-smart-licensing@cisco.com\n ! the email address configured in Cisco\
+          \ Smart License Portal will be used as contact email address to send SCH\
+          \ notifications.\n contact-email-addr sch-smart-licensing@cisco.com\n profile\
+          \ \"CiscoTAC-1\"\n  destination transport-method http\n!\n!\n!\n!\n!\n!\n\
+          end"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n10
+    image_definition: null
+    label: PE22
+    node_definition: cat8000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 600
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet5
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet6
+        mac_address: null
+        type: physical
+        slot: 5
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 4716 bytes\n\
+          !\n! Last configuration change at 19:36:46 UTC Sun Dec 6 2026\n!\nversion\
+          \ 17.16\nservice timestamps debug datetime msec\nservice timestamps log\
+          \ datetime msec\nplatform qfp utilization monitor load 80\nplatform sslvpn\
+          \ use-pd\nplatform console serial\n!\nhostname P25\n!\nboot-start-marker\n\
+          boot-end-marker\n!\n!\nvrf definition MGMNT\n rd 999:999\n !\n address-family\
+          \ ipv4\n exit-address-family\n !\n address-family ipv6\n exit-address-family\n\
+          !\nno logging console\nno aaa new-model\n!\n!\n!\n!\n!\nip icmp rate-limit\
+          \ unreachable 1\n!\n!\n!\n!\n!\n!\n!\nno ip domain lookup\nip domain name\
+          \ netdesign.zone\n!\n!\n!\nlogin on-success log\n!\n!\nsubscriber templating\n\
+          ipv6 unicast-routing\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ncrypto\
+          \ pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check crl\n\
+          \ hash sha512\n!\n!\ncrypto pki certificate chain SLA-TrustPoint\n certificate\
+          \ ca 01\n  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101\
+          \ 0B050030\n  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317\
+          \ 43697363\n  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533\
+          \ 30313934\n  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355\
+          \ 040A1305\n  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73\
+          \ 696E6720\n  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382\
+          \ 010F0030\n  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1\
+          \ F1EFF64D\n  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388\
+          \ 8A38E520\n  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7\
+          \ D8F256EE\n  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F\
+          \ EA2956AC\n  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF\
+          \ 58BD7188\n  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B\
+          \ 42C68BB7\n  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8\
+          \ 8F27D191\n  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368\
+          \ 95135E44\n  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04\
+          \ 04030201\n  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604\
+          \ 1449DC85\n  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01\
+          \ 010B0500\n  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78\
+          \ 240DA905\n  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1\
+          \ 6C9E3D8B\n  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146\
+          \ 8DFC66A8\n  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2\
+          \ 55A9232C\n  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49\
+          \ 1765308B\n  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69\
+          \ 39F08678\n  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD\
+          \ 230E3AFB\n  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F\
+          \ 719BB2F0\n  D697DF7F 28\n  \tquit\n!\n!\n!\n!\n!\n!\n!\n!\n!\nlicense\
+          \ udi pid C8000V sn 9GQANQOWLUQ\nlicense boot level network-advantage addon\
+          \ dna-advantage\nmemory free low-watermark processor 63718\ndiagnostic bootup\
+          \ level minimal\n!\n!\nspanning-tree extend system-id\n!\nenable password\
+          \ cisco\n!\nusername cisco privilege 15 password 0 cisco\n!\nredundancy\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          !\n!\ninterface Loopback0\n ip address 33.56.255.25 255.255.255.255\n ipv6\
+          \ address 2001:33:56:255::25/128\n!\ninterface GigabitEthernet1\n ip address\
+          \ 33.56.15.25 255.255.255.0\n negotiation auto\n ipv6 address FE80::25 link-local\n\
+          \ ipv6 address 2001:33:56:15::25/64\n!\ninterface GigabitEthernet2\n ip\
+          \ address 33.56.25.25 255.255.255.0\n negotiation auto\n ipv6 address FE80::25\
+          \ link-local\n ipv6 address 2001:33:56:25::25/64\n!\ninterface GigabitEthernet3\n\
+          \ ip address 33.56.45.25 255.255.255.0\n negotiation auto\n ipv6 address\
+          \ FE80::25 link-local\n ipv6 address 2001:33:56:45::25/64\n!\ninterface\
+          \ GigabitEthernet4\n ip address 33.56.35.25 255.255.255.0\n negotiation\
+          \ auto\n ipv6 address FE80::25 link-local\n ipv6 address 2001:33:56:35::25/64\n\
+          !\nno ip forward-protocol nd\nip forward-protocol udp\n!\nno ip http server\n\
+          no ip http secure-server\nip ssh bulk-mode 131072\n!\n!\n!\n!\ncontrol-plane\n\
+          !\n!\nmgcp behavior rsip-range tgcp-only\nmgcp behavior comedia-role none\n\
+          mgcp behavior comedia-check-media-src disable\nmgcp behavior comedia-sdp-force\
+          \ disable\n!\nmgcp profile default\n!\n!\n!\n!\n!\n!\nline con 0\n exec-timeout\
+          \ 0 0\n privilege level 15\n password cisco\n logging synchronous\n stopbits\
+          \ 1\nline aux 0\nline vty 0 4\n exec-timeout 0 0\n privilege level 15\n\
+          \ password cisco\n login local\n length 0\n transport input telnet ssh\n\
+          !\ncall-home\n ! If contact email address in call-home is configured as\
+          \ sch-smart-licensing@cisco.com\n ! the email address configured in Cisco\
+          \ Smart License Portal will be used as contact email address to send SCH\
+          \ notifications.\n contact-email-addr sch-smart-licensing@cisco.com\n profile\
+          \ \"CiscoTAC-1\"\n  destination transport-method http\n!\n!\n!\n!\n!\n!\n\
+          end"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n11
+    image_definition: null
+    label: P25
+    node_definition: cat8000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 440
+    y: 160
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 5031 bytes\n\
+          !\n! Last configuration change at 19:36:45 UTC Sun Dec 6 2026\n!\nversion\
+          \ 17.16\nservice timestamps debug datetime msec\nservice timestamps log\
+          \ datetime msec\nplatform qfp utilization monitor load 80\nplatform sslvpn\
+          \ use-pd\nplatform console serial\n!\nhostname PE23\n!\nboot-start-marker\n\
+          boot-end-marker\n!\n!\nvrf definition MGMNT\n rd 999:999\n !\n address-family\
+          \ ipv4\n exit-address-family\n !\n address-family ipv6\n exit-address-family\n\
+          !\nno logging console\nno aaa new-model\n!\n!\n!\n!\n!\nip icmp rate-limit\
+          \ unreachable 1\n!\n!\n!\n!\n!\n!\n!\nno ip domain lookup\nip domain name\
+          \ netdesign.zone\n!\n!\n!\nlogin on-success log\n!\n!\nsubscriber templating\n\
+          ipv6 unicast-routing\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ncrypto\
+          \ pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check crl\n\
+          \ hash sha512\n!\n!\ncrypto pki certificate chain SLA-TrustPoint\n certificate\
+          \ ca 01\n  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101\
+          \ 0B050030\n  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317\
+          \ 43697363\n  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533\
+          \ 30313934\n  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355\
+          \ 040A1305\n  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73\
+          \ 696E6720\n  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382\
+          \ 010F0030\n  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1\
+          \ F1EFF64D\n  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388\
+          \ 8A38E520\n  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7\
+          \ D8F256EE\n  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F\
+          \ EA2956AC\n  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF\
+          \ 58BD7188\n  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B\
+          \ 42C68BB7\n  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8\
+          \ 8F27D191\n  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368\
+          \ 95135E44\n  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04\
+          \ 04030201\n  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604\
+          \ 1449DC85\n  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01\
+          \ 010B0500\n  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78\
+          \ 240DA905\n  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1\
+          \ 6C9E3D8B\n  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146\
+          \ 8DFC66A8\n  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2\
+          \ 55A9232C\n  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49\
+          \ 1765308B\n  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69\
+          \ 39F08678\n  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD\
+          \ 230E3AFB\n  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F\
+          \ 719BB2F0\n  D697DF7F 28\n  \tquit\n!\n!\n!\n!\n!\n!\n!\n!\n!\nlicense\
+          \ udi pid C8000V sn 9LUN64BE9O4\nlicense boot level network-advantage addon\
+          \ dna-advantage\nmemory free low-watermark processor 63718\ndiagnostic bootup\
+          \ level minimal\n!\n!\nspanning-tree extend system-id\n!\nenable password\
+          \ cisco\n!\nusername cisco privilege 15 password 0 cisco\n!\nredundancy\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          !\n!\ninterface Loopback0\n ip address 33.56.255.23 255.255.255.255\n ipv6\
+          \ address 2001:33:56:255::23/128\n!\ninterface GigabitEthernet1\n ip address\
+          \ 33.56.34.23 255.255.255.0\n negotiation auto\n ipv6 address FE80::23 link-local\n\
+          \ ipv6 address 2001:33:56:34::23/64\n!\ninterface GigabitEthernet2\n ip\
+          \ address 33.56.13.23 255.255.255.0\n negotiation auto\n ipv6 address FE80::23\
+          \ link-local\n ipv6 address 2001:33:56:13::23/64\n!\ninterface GigabitEthernet3\n\
+          \ ip address 33.56.35.23 255.255.255.0\n negotiation auto\n ipv6 address\
+          \ FE80::23 link-local\n ipv6 address 2001:33:56:35::23/64\n!\ninterface\
+          \ GigabitEthernet4\n ip address 12.39.162.23 255.255.255.0\n negotiation\
+          \ auto\n ipv6 address FE80::23 link-local\n ipv6 address 2001:12:39:162::23/64\n\
+          !\ninterface GigabitEthernet5\n ip address 33.56.132.23 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::23 link-local\n ipv6 address 2001:33:56:132::23/64\n\
+          !\ninterface GigabitEthernet6\n ip address 33.56.238.23 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::23 link-local\n ipv6 address 2001:33:56:238::23/64\n\
+          !\nno ip forward-protocol nd\nip forward-protocol udp\n!\nno ip http server\n\
+          no ip http secure-server\nip ssh bulk-mode 131072\n!\n!\n!\n!\ncontrol-plane\n\
+          !\n!\nmgcp behavior rsip-range tgcp-only\nmgcp behavior comedia-role none\n\
+          mgcp behavior comedia-check-media-src disable\nmgcp behavior comedia-sdp-force\
+          \ disable\n!\nmgcp profile default\n!\n!\n!\n!\n!\n!\nline con 0\n exec-timeout\
+          \ 0 0\n privilege level 15\n password cisco\n logging synchronous\n stopbits\
+          \ 1\nline aux 0\nline vty 0 4\n exec-timeout 0 0\n privilege level 15\n\
+          \ password cisco\n login local\n length 0\n transport input telnet ssh\n\
+          !\ncall-home\n ! If contact email address in call-home is configured as\
+          \ sch-smart-licensing@cisco.com\n ! the email address configured in Cisco\
+          \ Smart License Portal will be used as contact email address to send SCH\
+          \ notifications.\n contact-email-addr sch-smart-licensing@cisco.com\n profile\
+          \ \"CiscoTAC-1\"\n  destination transport-method http\n!\n!\n!\n!\n!\n!\n\
+          end"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n12
+    image_definition: null
+    label: PE23
+    node_definition: cat8000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 280
+    y: 320
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet5
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet6
+        mac_address: null
+        type: physical
+        slot: 5
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 3437 bytes
+          !
+          ! Last configuration change at 19:36:47 UTC Sun Dec 6 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname BLUE-82
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          vrf definition MGMNT
+           rd 999:999
+           !
+           address-family ipv4
+           exit-address-family
+           !
+           address-family ipv6
+           exit-address-family
+          !
+          no logging console
+          enable password cisco
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip domain name netdesign.zone
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          username cisco privilege 15 password 0 cisco
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface GigabitEthernet0/0
+           ip address 12.39.138.82 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::82 link-local
+           ipv6 address 2001:12:39:138::82/64
+          !
+          interface GigabitEthernet0/1
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          no ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           privilege level 15
+           password cisco
+           logging synchronous
+           stopbits 1
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           password cisco
+           login local
+           transport input telnet ssh
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n13
+    image_definition: null
+    label: BLUE-82
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -240
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 3459 bytes
+          !
+          ! Last configuration change at 19:36:46 UTC Sun Dec 6 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname GREEN-91
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          vrf definition MGMNT
+           rd 999:999
+           !
+           address-family ipv4
+           exit-address-family
+           !
+           address-family ipv6
+           exit-address-family
+          !
+          no logging console
+          enable password cisco
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip domain name netdesign.zone
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          username cisco privilege 15 password 0 cisco
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface GigabitEthernet0/0
+           description to-PE11
+           ip address 12.39.191.91 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::91 link-local
+           ipv6 address 2001:12:39:191::91/64
+          !
+          interface GigabitEthernet0/1
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          no ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           privilege level 15
+           password cisco
+           logging synchronous
+           stopbits 1
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           password cisco
+           login local
+           transport input telnet ssh
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n14
+    image_definition: null
+    label: GREEN-91
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -480
+    y: -240
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 3473 bytes
+          !
+          ! Last configuration change at 19:36:45 UTC Sun Dec 6 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          service sequence-numbers
+          !
+          hostname GREEN-93
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          vrf definition MGMNT
+           rd 999:999
+           !
+           address-family ipv4
+           exit-address-family
+           !
+           address-family ipv6
+           exit-address-family
+          !
+          no logging console
+          enable password cisco
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip domain name netdesign.zone
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          username cisco privilege 15 password 0 cisco
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface GigabitEthernet0/0
+           ip address 33.56.229.93 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::93 link-local
+           ipv6 address 2001:33:56:229::93/64
+          !
+          interface GigabitEthernet0/1
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          no ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           privilege level 15
+           password cisco
+           logging synchronous
+           stopbits 1
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           password cisco
+           login local
+           length 0
+           transport input telnet ssh
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n15
+    image_definition: null
+    label: GREEN-93
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 600
+    y: -240
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 3473 bytes
+          !
+          ! Last configuration change at 19:36:45 UTC Sun Dec 6 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          service sequence-numbers
+          !
+          hostname GREEN-94
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          vrf definition MGMNT
+           rd 999:999
+           !
+           address-family ipv4
+           exit-address-family
+           !
+           address-family ipv6
+           exit-address-family
+          !
+          no logging console
+          enable password cisco
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip domain name netdesign.zone
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          username cisco privilege 15 password 0 cisco
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface GigabitEthernet0/0
+           ip address 33.56.249.94 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::94 link-local
+           ipv6 address 2001:33:56:249::94/64
+          !
+          interface GigabitEthernet0/1
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          no ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           privilege level 15
+           password cisco
+           logging synchronous
+           stopbits 1
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           password cisco
+           login local
+           length 0
+           transport input telnet ssh
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n16
+    image_definition: null
+    label: GREEN-94
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 600
+    y: 560
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 3471 bytes
+          !
+          ! Last configuration change at 19:36:45 UTC Sun Dec 6 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          service sequence-numbers
+          !
+          hostname RED-72
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          vrf definition MGMNT
+           rd 999:999
+           !
+           address-family ipv4
+           exit-address-family
+           !
+           address-family ipv6
+           exit-address-family
+          !
+          no logging console
+          enable password cisco
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip domain name netdesign.zone
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          username cisco privilege 15 password 0 cisco
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface GigabitEthernet0/0
+           ip address 12.39.167.72 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::72 link-local
+           ipv6 address 2001:12:39:167::72/64
+          !
+          interface GigabitEthernet0/1
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          no ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           privilege level 15
+           password cisco
+           logging synchronous
+           stopbits 1
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           password cisco
+           login local
+           length 0
+           transport input telnet ssh
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n17
+    image_definition: null
+    label: RED-72
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 560
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 3473 bytes
+          !
+          ! Last configuration change at 19:36:45 UTC Sun Dec 6 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          service sequence-numbers
+          !
+          hostname GREEN-92
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          vrf definition MGMNT
+           rd 999:999
+           !
+           address-family ipv4
+           exit-address-family
+           !
+           address-family ipv6
+           exit-address-family
+          !
+          no logging console
+          enable password cisco
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip domain name netdesign.zone
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          username cisco privilege 15 password 0 cisco
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface GigabitEthernet0/0
+           ip address 12.39.149.92 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::92 link-local
+           ipv6 address 2001:12:39:149::92/64
+          !
+          interface GigabitEthernet0/1
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          no ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           privilege level 15
+           password cisco
+           logging synchronous
+           stopbits 1
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           password cisco
+           login local
+           length 0
+           transport input telnet ssh
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n18
+    image_definition: null
+    label: GREEN-92
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -480
+    y: 560
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 3436 bytes
+          !
+          ! Last configuration change at 19:36:47 UTC Sun Dec 6 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname RED-73
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          vrf definition MGMNT
+           rd 999:999
+           !
+           address-family ipv4
+           exit-address-family
+           !
+           address-family ipv6
+           exit-address-family
+          !
+          no logging console
+          enable password cisco
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip domain name netdesign.zone
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          username cisco privilege 15 password 0 cisco
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface GigabitEthernet0/0
+           ip address 33.56.217.73 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::73 link-local
+           ipv6 address 2001:33:56:217::73/64
+          !
+          interface GigabitEthernet0/1
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          no ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           privilege level 15
+           password cisco
+           logging synchronous
+           stopbits 1
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           password cisco
+           login local
+           transport input telnet ssh
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n19
+    image_definition: null
+    label: RED-73
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 280
+    y: -240
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 3472 bytes
+          !
+          ! Last configuration change at 19:36:45 UTC Sun Dec 6 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          service sequence-numbers
+          !
+          hostname BLUE-83
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          vrf definition MGMNT
+           rd 999:999
+           !
+           address-family ipv4
+           exit-address-family
+           !
+           address-family ipv6
+           exit-address-family
+          !
+          no logging console
+          enable password cisco
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip domain name netdesign.zone
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          username cisco privilege 15 password 0 cisco
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface GigabitEthernet0/0
+           ip address 33.56.238.83 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::83 link-local
+           ipv6 address 2001:33:56:238::83/64
+          !
+          interface GigabitEthernet0/1
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          no ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^CCCC
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           privilege level 15
+           password cisco
+           logging synchronous
+           stopbits 1
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           password cisco
+           login local
+           length 0
+           transport input telnet ssh
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n20
+    image_definition: null
+    label: BLUE-83
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 280
+    y: 560
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 4647 bytes\n\
+          !\n! Last configuration change at 19:36:46 UTC Sun Dec 6 2026\n!\nversion\
+          \ 17.16\nservice timestamps debug datetime msec\nservice timestamps log\
+          \ datetime msec\nservice sequence-numbers\nplatform qfp utilization monitor\
+          \ load 80\nplatform sslvpn use-pd\nplatform console serial\n!\nhostname\
+          \ RED-71\n!\nboot-start-marker\nboot-end-marker\n!\n!\nvrf definition MGMNT\n\
+          \ rd 999:999\n !\n address-family ipv4\n exit-address-family\n !\n address-family\
+          \ ipv6\n exit-address-family\n!\nno logging console\nno aaa new-model\n\
+          !\n!\n!\n!\n!\nip icmp rate-limit unreachable 1\n!\n!\n!\n!\n!\n!\n!\nip\
+          \ domain name netdesign.zone\n!\n!\n!\nlogin on-success log\n!\n!\nsubscriber\
+          \ templating\nipv6 unicast-routing\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          !\n!\n!\ncrypto pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check\
+          \ crl\n hash sha512\n!\n!\ncrypto pki certificate chain SLA-TrustPoint\n\
+          \ certificate ca 01\n  30820321 30820209 A0030201 02020101 300D0609 2A864886\
+          \ F70D0101 0B050030\n  32310E30 0C060355 040A1305 43697363 6F312030 1E060355\
+          \ 04031317 43697363\n  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31\
+          \ 33303533 30313934\n  3834375A 170D3338 30353330 31393438 34375A30 32310E30\
+          \ 0C060355 040A1305\n  43697363 6F312030 1E060355 04031317 43697363 6F204C69\
+          \ 63656E73 696E6720\n  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101\
+          \ 05000382 010F0030\n  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6\
+          \ 17222EA1 F1EFF64D\n  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A\
+          \ 9CAE6388 8A38E520\n  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3\
+          \ 700A8BF7 D8F256EE\n  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7\
+          \ 104FDC5F EA2956AC\n  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3\
+          \ C0BD23CF 58BD7188\n  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F\
+          \ 539BA42B 42C68BB7\n  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4\
+          \ 5D5D5FB8 8F27D191\n  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B\
+          \ DF5F4368 95135E44\n  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F\
+          \ 0101FF04 04030201\n  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D\
+          \ 0E041604 1449DC85\n  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648\
+          \ 86F70D01 010B0500\n  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0\
+          \ 49631C78 240DA905\n  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB\
+          \ 9093D3B1 6C9E3D8B\n  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646\
+          \ 5575B146 8DFC66A8\n  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC\
+          \ 11BA9CD2 55A9232C\n  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86\
+          \ C71E3B49 1765308B\n  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229\
+          \ C37C1E69 39F08678\n  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A\
+          \ B623CDBD 230E3AFB\n  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE\
+          \ 0275156F 719BB2F0\n  D697DF7F 28\n  \tquit\n!\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          license udi pid C8000V sn 9WSO2URYVQR\nlicense boot level network-advantage\
+          \ addon dna-advantage\nmemory free low-watermark processor 63718\ndiagnostic\
+          \ bootup level minimal\n!\n!\nspanning-tree extend system-id\n!\nenable\
+          \ password cisco\n!\nusername cisco privilege 15 password 0 cisco\n!\nredundancy\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          !\n!\ninterface Loopback0\n ip address 109.109.255.1 255.255.255.255\n ipv6\
+          \ address 2001:109:109:255::1/128\n!\ninterface GigabitEthernet1\n ip address\
+          \ 12.39.171.71 255.255.255.0\n negotiation auto\n ipv6 address FE80::71\
+          \ link-local\n ipv6 address 2001:12:39:171::71/64\n!\ninterface GigabitEthernet2\n\
+          \ ip address 12.39.147.71 255.255.255.0\n negotiation auto\n ipv6 address\
+          \ FE80::71 link-local\n ipv6 address 2001:12:39:147::71/64\n!\ninterface\
+          \ GigabitEthernet3\n ip address 172.16.66.1 255.255.255.0\n negotiation\
+          \ auto\n ipv6 address FE80::1 link-local\n ipv6 address 2001:DB8:7181::71/64\n\
+          !\ninterface GigabitEthernet4\n no ip address\n shutdown\n negotiation auto\n\
+          !\nno ip forward-protocol nd\nip forward-protocol udp\n!\nno ip http server\n\
+          no ip http secure-server\nip ssh bulk-mode 131072\n!\n!\n!\n!\ncontrol-plane\n\
+          !\n!\nmgcp behavior rsip-range tgcp-only\nmgcp behavior comedia-role none\n\
+          mgcp behavior comedia-check-media-src disable\nmgcp behavior comedia-sdp-force\
+          \ disable\n!\nmgcp profile default\n!\n!\n!\n!\n!\n!\nline con 0\n exec-timeout\
+          \ 0 0\n privilege level 15\n password cisco\n logging synchronous\n stopbits\
+          \ 1\nline aux 0\nline vty 0 4\n exec-timeout 0 0\n privilege level 15\n\
+          \ password cisco\n login local\n length 0\n transport input telnet ssh\n\
+          !\ncall-home\n ! If contact email address in call-home is configured as\
+          \ sch-smart-licensing@cisco.com\n ! the email address configured in Cisco\
+          \ Smart License Portal will be used as contact email address to send SCH\
+          \ notifications.\n contact-email-addr sch-smart-licensing@cisco.com\n profile\
+          \ \"CiscoTAC-1\"\n  destination transport-method http\n!\n!\n!\n!\n!\n!\n\
+          end"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n21
+    image_definition: null
+    label: RED-71
+    node_definition: cat8000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -800
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 4701 bytes\n\
+          !\n! Last configuration change at 19:36:48 UTC Sun Dec 6 2026\n!\nversion\
+          \ 17.16\nservice timestamps debug datetime msec\nservice timestamps log\
+          \ datetime msec\nservice sequence-numbers\nplatform qfp utilization monitor\
+          \ load 80\nplatform sslvpn use-pd\nplatform console serial\n!\nhostname\
+          \ BLUE-81\n!\nboot-start-marker\nboot-end-marker\n!\n!\nvrf definition MGMNT\n\
+          \ rd 999:999\n !\n address-family ipv4\n exit-address-family\n !\n address-family\
+          \ ipv6\n exit-address-family\n!\nno logging console\nno aaa new-model\n\
+          !\n!\n!\n!\n!\nip icmp rate-limit unreachable 1\n!\n!\n!\n!\n!\n!\n!\nno\
+          \ ip domain lookup\nip domain name netdesign.zone\n!\n!\n!\nlogin on-success\
+          \ log\n!\n!\nsubscriber templating\nipv6 unicast-routing\n!\n!\n!\n!\n!\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\ncrypto pki trustpoint SLA-TrustPoint\n enrollment\
+          \ pkcs12\n revocation-check crl\n hash sha512\n!\n!\ncrypto pki certificate\
+          \ chain SLA-TrustPoint\n certificate ca 01\n  30820321 30820209 A0030201\
+          \ 02020101 300D0609 2A864886 F70D0101 0B050030\n  32310E30 0C060355 040A1305\
+          \ 43697363 6F312030 1E060355 04031317 43697363\n  6F204C69 63656E73 696E6720\
+          \ 526F6F74 20434130 1E170D31 33303533 30313934\n  3834375A 170D3338 30353330\
+          \ 31393438 34375A30 32310E30 0C060355 040A1305\n  43697363 6F312030 1E060355\
+          \ 04031317 43697363 6F204C69 63656E73 696E6720\n  526F6F74 20434130 82012230\
+          \ 0D06092A 864886F7 0D010101 05000382 010F0030\n  82010A02 82010100 A6BCBD96\
+          \ 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D\n  CBB4C798 212AA147 C655D8D7\
+          \ 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520\n  1C394D78 462EF239 C659F715\
+          \ B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE\n  4AA4E80D DB6FD1C9 60B1FD18\
+          \ FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC\n  7390A3EB 2B5436AD C847A2C5\
+          \ DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188\n  68E69491 20F320E7 948E71D7\
+          \ AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7\n  C7479096 B4CB2D62 EA2F505D\
+          \ C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191\n  C55F0D76 61F9A4CD 3D992327\
+          \ A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44\n  DFC7C6CF 04DD7FD1 02030100\
+          \ 01A34230 40300E06 03551D0F 0101FF04 04030201\n  06300F06 03551D13 0101FF04\
+          \ 05300301 01FF301D 0603551D 0E041604 1449DC85\n  4B3D31E5 1B3E6A17 606AF333\
+          \ 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500\n  03820101 00507F24 D3932A66\
+          \ 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905\n  604EDCDE FF4FED2B 77FC460E\
+          \ CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B\n  D98987BF E40CBD9E 1AECA0C2\
+          \ 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8\n  467A3DF4 4D565700 6ADF0F0D\
+          \ CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C\n  7CA7B7E6 C1AF74F6 152E99B7\
+          \ B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B\n  5FB0DA06 B92AFE7F 494E8A9E\
+          \ 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678\n  80DDCD16 D6BACECA EEBC7CF9\
+          \ 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB\n  418616A9 4093E049 4D10AB75\
+          \ 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0\n  D697DF7F 28\n  \tquit\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\nlicense udi pid C8000V sn 9SXVXLQVMDD\nlicense\
+          \ boot level network-advantage addon dna-advantage\nmemory free low-watermark\
+          \ processor 63718\ndiagnostic bootup level minimal\n!\n!\nspanning-tree\
+          \ extend system-id\n!\nenable password cisco\n!\nusername cisco privilege\
+          \ 15 password 0 cisco\n!\nredundancy\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ninterface Loopback0\n ip address\
+          \ 109.109.255.254 255.255.255.255\n ipv6 address 2001:109:109:255::254/128\n\
+          !\ninterface GigabitEthernet1\n ip address 12.39.148.81 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::81 link-local\n ipv6 address 2001:12:39:148::81/64\n\
+          !\ninterface GigabitEthernet2\n ip address 12.39.181.81 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::81 link-local\n ipv6 address 2001:12:39:181::81/64\n\
+          !\ninterface GigabitEthernet3\n ip address 172.16.66.254 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::81 link-local\n ipv6 address 2001:DB8:7181::81/64\n\
+          !\ninterface GigabitEthernet4\n no ip address\n shutdown\n negotiation auto\n\
+          !\nno ip forward-protocol nd\nip forward-protocol udp\n!\nno ip http server\n\
+          no ip http secure-server\nip ssh bulk-mode 131072\n!\n!\n!\n!\ncontrol-plane\n\
+          !\n!\nmgcp behavior rsip-range tgcp-only\nmgcp behavior comedia-role none\n\
+          mgcp behavior comedia-check-media-src disable\nmgcp behavior comedia-sdp-force\
+          \ disable\n!\nmgcp profile default\n!\n!\n!\n!\n!\n!\nline con 0\n exec-timeout\
+          \ 0 0\n privilege level 15\n password cisco\n logging synchronous\n transport\
+          \ preferred none\n stopbits 1\nline aux 0\nline vty 0 4\n exec-timeout 0\
+          \ 0\n privilege level 15\n password cisco\n login local\n length 0\n transport\
+          \ input telnet ssh\n!\ncall-home\n ! If contact email address in call-home\
+          \ is configured as sch-smart-licensing@cisco.com\n ! the email address configured\
+          \ in Cisco Smart License Portal will be used as contact email address to\
+          \ send SCH notifications.\n contact-email-addr sch-smart-licensing@cisco.com\n\
+          \ profile \"CiscoTAC-1\"\n  destination transport-method http\n!\n!\n!\n\
+          !\n!\n!\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n22
+    image_definition: null
+    label: BLUE-81
+    node_definition: cat8000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -800
+    y: 320
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 6951 bytes\n\
+          !\n! Last configuration change at 19:36:46 UTC Sun Dec 6 2026\n!\nversion\
+          \ 17.16\nservice timestamps debug datetime msec\nservice timestamps log\
+          \ datetime msec\nservice sequence-numbers\nplatform qfp utilization monitor\
+          \ load 80\nplatform sslvpn use-pd\nplatform console serial\n!\nhostname\
+          \ RED-74\n!\nboot-start-marker\nboot-end-marker\n!\n!\nvrf definition MGMNT\n\
+          \ rd 999:999\n !\n address-family ipv4\n exit-address-family\n !\n address-family\
+          \ ipv6\n exit-address-family\n!\nno logging console\nno aaa new-model\n\
+          !\n!\n!\n!\n!\nip icmp rate-limit unreachable 1\n!\n!\n!\n!\n!\n!\n!\nno\
+          \ ip domain lookup\nip domain name netdesign.zone\n!\n!\n!\nlogin on-success\
+          \ log\n!\n!\nsubscriber templating\nipv6 unicast-routing\n!\n!\n!\n!\n!\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\ncrypto pki trustpoint TP-self-signed-130030549\n\
+          \ enrollment selfsigned\n subject-name cn=IOS-Self-Signed-Certificate-130030549\n\
+          \ revocation-check none\n rsakeypair TP-self-signed-130030549\n hash sha512\n\
+          !\ncrypto pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check\
+          \ crl\n hash sha512\n!\n!\ncrypto pki certificate chain TP-self-signed-130030549\n\
+          \ certificate self-signed 01\n  3082032E 30820216 A0030201 02020101 300D0609\
+          \ 2A864886 F70D0101 0D050030\n  30312E30 2C060355 04030C25 494F532D 53656C66\
+          \ 2D536967 6E65642D 43657274\n  69666963 6174652D 31333030 33303534 39301E17\
+          \ 0D323631 32303631 38343633\n  305A170D 33363132 30353138 34363330 5A303031\
+          \ 2E302C06 03550403 0C25494F\n  532D5365 6C662D53 69676E65 642D4365 72746966\
+          \ 69636174 652D3133 30303330\n  35343930 82012230 0D06092A 864886F7 0D010101\
+          \ 05000382 010F0030 82010A02\n  82010100 C6EB3796 1D06C920 A14AC0A6 E957B62A\
+          \ D4BFE740 0A9CC55D E675A1D4\n  73ED3C32 DBD00ECB CF0435DF 5DD1CAB7 22BBF38A\
+          \ 0F698B4C 7D1018E9 39045442\n  621CB073 386FA98C D13CFB32 80AC85BC D5232AAA\
+          \ 349479DC 9AFDEA18 4BA20730\n  C584D55A DADD34DB 8BF94358 020727BD 8203A253\
+          \ A5E0807E B89D2C43 BD0BB90F\n  89BE362C 33C4F061 0756B13C 9327A7EC 18D366C0\
+          \ D6599995 A58D4BBE 4C7B359D\n  7BA64ECB F0C8674B FB6108E9 FAA03AC5 8521FA49\
+          \ E8239641 32228583 1BACE3F0\n  F7FED92E 17273A9D 9B3D19F3 90FCC937 624C3B19\
+          \ 2F473F0D 4617329B E2F6089B\n  8A18341B B76797A5 280B5CA9 1171895D 54B74163\
+          \ FBE5E6D1 F345F724 E1466813\n  F5596FA5 02030100 01A35330 51301D06 03551D0E\
+          \ 04160414 A262F37A F17993F0\n  C6CBFA80 32490D67 255831EF 301F0603 551D2304\
+          \ 18301680 14A262F3 7AF17993\n  F0C6CBFA 8032490D 67255831 EF300F06 03551D13\
+          \ 0101FF04 05300301 01FF300D\n  06092A86 4886F70D 01010D05 00038201 0100C0B0\
+          \ B8045422 4C0F7951 D0EEACD6\n  20D35FBC 1B1E7D0A 06F05D6A 7102F68D 0CBA4F43\
+          \ 14231E1B 747605B2 DD21A8FE\n  AD8849EC 8FE2F9B2 35305227 1D861780 6B0B0114\
+          \ 6C4A2B0B 8F4021D6 782D295A\n  481F69F9 4A830194 4244C35E 3898C567 9B433DBC\
+          \ 86598705 C87A662C 3EA50F9E\n  23B815BD 7C44F0AA 01F80AFA 0605F84F 6D47C7A1\
+          \ 119B05BB CFA0A033 B8652A95\n  700DA0B4 EA381823 415D2701 F7E0363D 943A6E9C\
+          \ 501BD9D0 72AB7880 AF1D501F\n  CEE1E29C 426E62AB 88DBD2E5 D2D1A893 B31C7B24\
+          \ B46C1E38 81CB9520 1A42ED21\n  17EDE435 00E0612F 598EF11D 5CAF7A25 39E443FA\
+          \ 71CC2CF9 867EA698 FCF9095E\n  9AE261E8 DDC52EE9 85805AD2 661C3FDD 8180\n\
+          \  \tquit\ncrypto pki certificate chain SLA-TrustPoint\n certificate ca\
+          \ 01\n  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030\n\
+          \  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363\n\
+          \  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934\n\
+          \  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305\n\
+          \  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720\n\
+          \  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030\n\
+          \  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D\n\
+          \  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520\n\
+          \  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE\n\
+          \  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC\n\
+          \  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188\n\
+          \  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7\n\
+          \  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191\n\
+          \  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44\n\
+          \  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201\n\
+          \  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85\n\
+          \  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500\n\
+          \  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905\n\
+          \  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B\n\
+          \  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8\n\
+          \  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C\n\
+          \  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B\n\
+          \  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678\n\
+          \  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB\n\
+          \  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0\n\
+          \  D697DF7F 28\n  \tquit\n!\n!\n!\n!\n!\n!\n!\n!\n!\nlicense udi pid C8000V\
+          \ sn 983TZY4UQS8\nlicense boot level network-advantage addon dna-advantage\n\
+          memory free low-watermark processor 63718\ndiagnostic bootup level minimal\n\
+          !\n!\nspanning-tree extend system-id\n!\nenable password cisco\n!\nusername\
+          \ cisco privilege 15 password 0 cisco\n!\nredundancy\n!\n!\n!\n!\n!\n!\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ninterface Loopback0\n\
+          \ ip address 144.144.255.1 255.255.255.255\n ipv6 address 2001:144:144:255::1/128\n\
+          !\ninterface GigabitEthernet1\n ip address 33.56.227.74 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::74 link-local\n ipv6 address 2001:33:56:227::74/64\n\
+          !\ninterface GigabitEthernet2\n ip address 33.56.247.74 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::74 link-local\n ipv6 address 2001:33:56:247::74/64\n\
+          !\ninterface GigabitEthernet3\n ip address 172.16.99.1 255.255.255.0\n negotiation\
+          \ auto\n ipv6 address FE80::74 link-local\n ipv6 address 2001:DB8:7484::74/64\n\
+          !\ninterface GigabitEthernet4\n no ip address\n shutdown\n negotiation auto\n\
+          !\nno ip forward-protocol nd\nip forward-protocol udp\n!\nno ip http server\n\
+          ip http secure-server\nip ssh bulk-mode 131072\n!\n!\n!\n!\ncontrol-plane\n\
+          !\n!\nmgcp behavior rsip-range tgcp-only\nmgcp behavior comedia-role none\n\
+          mgcp behavior comedia-check-media-src disable\nmgcp behavior comedia-sdp-force\
+          \ disable\n!\nmgcp profile default\n!\n!\n!\n!\n!\n!\nline con 0\n exec-timeout\
+          \ 0 0\n privilege level 15\n password cisco\n logging synchronous\n stopbits\
+          \ 1\nline aux 0\nline vty 0 2\n exec-timeout 0 0\n privilege level 15\n\
+          \ password cisco\n login local\n transport input telnet ssh\nline vty 3\
+          \ 4\n exec-timeout 0 0\n password cisco\n login local\n transport input\
+          \ telnet ssh\n!\ncall-home\n ! If contact email address in call-home is\
+          \ configured as sch-smart-licensing@cisco.com\n ! the email address configured\
+          \ in Cisco Smart License Portal will be used as contact email address to\
+          \ send SCH notifications.\n contact-email-addr sch-smart-licensing@cisco.com\n\
+          \ profile \"CiscoTAC-1\"\n  destination transport-method http\n!\n!\n!\n\
+          !\n!\n!\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n23
+    image_definition: null
+    label: RED-74
+    node_definition: cat8000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 920
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 6966 bytes\n\
+          !\n! Last configuration change at 19:36:46 UTC Sun Dec 6 2026\n!\nversion\
+          \ 17.16\nservice timestamps debug datetime msec\nservice timestamps log\
+          \ datetime msec\nservice sequence-numbers\nplatform qfp utilization monitor\
+          \ load 80\nplatform sslvpn use-pd\nplatform console serial\n!\nhostname\
+          \ BLUE-84\n!\nboot-start-marker\nboot-end-marker\n!\n!\nvrf definition MGMNT\n\
+          \ rd 999:999\n !\n address-family ipv4\n exit-address-family\n !\n address-family\
+          \ ipv6\n exit-address-family\n!\nno logging console\nno aaa new-model\n\
+          !\n!\n!\n!\n!\nip icmp rate-limit unreachable 1\n!\n!\n!\n!\n!\n!\n!\nno\
+          \ ip domain lookup\nip domain name netdesign.zone\n!\n!\n!\nlogin on-success\
+          \ log\n!\n!\nsubscriber templating\nipv6 unicast-routing\n!\n!\n!\n!\n!\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\ncrypto pki trustpoint TP-self-signed-3807503986\n\
+          \ enrollment selfsigned\n subject-name cn=IOS-Self-Signed-Certificate-3807503986\n\
+          \ revocation-check none\n rsakeypair TP-self-signed-3807503986\n hash sha512\n\
+          !\ncrypto pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check\
+          \ crl\n hash sha512\n!\n!\ncrypto pki certificate chain TP-self-signed-3807503986\n\
+          \ certificate self-signed 01\n  30820330 30820218 A0030201 02020101 300D0609\
+          \ 2A864886 F70D0101 0D050030\n  31312F30 2D060355 04030C26 494F532D 53656C66\
+          \ 2D536967 6E65642D 43657274\n  69666963 6174652D 33383037 35303339 3836301E\
+          \ 170D3236 31323036 31383436\n  33375A17 0D333631 32303531 38343633 375A3031\
+          \ 312F302D 06035504 030C2649\n  4F532D53 656C662D 5369676E 65642D43 65727469\
+          \ 66696361 74652D33 38303735\n  30333938 36308201 22300D06 092A8648 86F70D01\
+          \ 01010500 0382010F 00308201\n  0A028201 0100DD57 5D75ECDE 51F8E935 637203A4\
+          \ A2E5D364 401AECC2 16862A06\n  A3E5DA92 BBDC9D1C E4B7D6AC 34EAA5A8 86DB26C1\
+          \ EB7986BB 85BEDDAF B5B5FB9B\n  D823B04E E2C76395 141E67DE 237DD45C 44C0E2CE\
+          \ 47F948AE 29F90EB5 55BB8B37\n  7DA61E55 073C4D4B 4FAC5FEE 2996103A 646E190B\
+          \ 2E62E1E0 5B268898 8581AE8E\n  F77F7DC4 3B290DE8 AC8F6B88 AA05B55D 7777688D\
+          \ 3A0C9C4F 5EDC8AF4 516A3C19\n  040E418A 69A342EB 3FEC7671 B01F6763 B298BE9D\
+          \ E42B25BF 21B1035E 6EABDB13\n  AAD94A52 9782A6DE F10948A1 0EE3DA1F 960F9569\
+          \ 18DE57D2 FB5F88AC AD810902\n  3D90B3BD 9189FF15 C9600D5E FD99B70C AFC03F35\
+          \ 66DDF62E A017E2F4 EEAE3A36\n  20EF1495 6D050203 010001A3 53305130 1D060355\
+          \ 1D0E0416 041402B5 64DEA067\n  CF480D2A 56DE4389 518AE436 4699301F 0603551D\
+          \ 23041830 16801402 B564DEA0\n  67CF480D 2A56DE43 89518AE4 36469930 0F060355\
+          \ 1D130101 FF040530 030101FF\n  300D0609 2A864886 F70D0101 0D050003 82010100\
+          \ 5A93A61A 014A8ED0 AFB94DAD\n  8A819904 74C3E515 48D3E927 741EF52D 877763A1\
+          \ EEDBEADC F12A5B95 AC9E567A\n  882AF733 9AAAFB33 62453172 453F41EE 32D886AD\
+          \ C45D8821 4F45F8A2 8CBE045C\n  7A0EE666 C383C501 9EE93F0D 751D258F 6BEA3EF9\
+          \ FF30F4F4 160F688C 32B78FA0\n  79B50116 7C83F3F3 0A689824 A2824846 93577BE1\
+          \ E2373791 FA74E22B 3A350D6D\n  B6279AD5 BF1C9ECD 20460722 4F95D17B 8339B42B\
+          \ E9AD3AC4 C865F8EB AE6AE196\n  DEE78FB3 B46BEEA8 4558305E 4D7BC016 8E50819A\
+          \ 1FD073C3 959F9C6F B6F3AD22\n  890595CB E389727B 47DC48F9 79320DF1 2A997A42\
+          \ 531021AE FF5C0C2F CF0043FF\n  D5A03E39 A0DA06F0 F6ACB4D3 10F73618 8D6F0CF2\n\
+          \  \tquit\ncrypto pki certificate chain SLA-TrustPoint\n certificate ca\
+          \ 01\n  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030\n\
+          \  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363\n\
+          \  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934\n\
+          \  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305\n\
+          \  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720\n\
+          \  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030\n\
+          \  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D\n\
+          \  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520\n\
+          \  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE\n\
+          \  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC\n\
+          \  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188\n\
+          \  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7\n\
+          \  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191\n\
+          \  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44\n\
+          \  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201\n\
+          \  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85\n\
+          \  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500\n\
+          \  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905\n\
+          \  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B\n\
+          \  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8\n\
+          \  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C\n\
+          \  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B\n\
+          \  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678\n\
+          \  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB\n\
+          \  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0\n\
+          \  D697DF7F 28\n  \tquit\n!\n!\n!\n!\n!\n!\n!\n!\n!\nlicense udi pid C8000V\
+          \ sn 9TTJAK1U04I\nlicense boot level network-advantage addon dna-advantage\n\
+          memory free low-watermark processor 63718\ndiagnostic bootup level minimal\n\
+          !\n!\nspanning-tree extend system-id\n!\nenable password cisco\n!\nusername\
+          \ cisco privilege 15 password 0 cisco\n!\nredundancy\n!\n!\n!\n!\n!\n!\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ninterface Loopback0\n\
+          \ ip address 144.144.255.254 255.255.255.255\n ipv6 address 2001:144:144:255::254/128\n\
+          !\ninterface GigabitEthernet1\n ip address 33.56.248.84 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::84 link-local\n ipv6 address 2001:33:56:248::84/64\n\
+          !\ninterface GigabitEthernet2\n ip address 33.56.228.84 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::84 link-local\n ipv6 address 2001:33:56:228::84/64\n\
+          !\ninterface GigabitEthernet3\n ip address 172.16.99.254 255.255.255.0\n\
+          \ negotiation auto\n ipv6 address FE80::84 link-local\n ipv6 address 2001:DB8:7484::84/64\n\
+          !\ninterface GigabitEthernet4\n no ip address\n shutdown\n negotiation auto\n\
+          !\nno ip forward-protocol nd\nip forward-protocol udp\n!\nno ip http server\n\
+          ip http secure-server\nip ssh bulk-mode 131072\n!\n!\n!\n!\ncontrol-plane\n\
+          !\n!\nmgcp behavior rsip-range tgcp-only\nmgcp behavior comedia-role none\n\
+          mgcp behavior comedia-check-media-src disable\nmgcp behavior comedia-sdp-force\
+          \ disable\n!\nmgcp profile default\n!\n!\n!\n!\n!\n!\nline con 0\n exec-timeout\
+          \ 0 0\n privilege level 15\n password cisco\n logging synchronous\n stopbits\
+          \ 1\nline aux 0\nline vty 0 2\n exec-timeout 0 0\n privilege level 15\n\
+          \ password cisco\n login local\n transport input telnet ssh\nline vty 3\
+          \ 4\n exec-timeout 0 0\n password cisco\n login local\n transport input\
+          \ telnet ssh\n!\ncall-home\n ! If contact email address in call-home is\
+          \ configured as sch-smart-licensing@cisco.com\n ! the email address configured\
+          \ in Cisco Smart License Portal will be used as contact email address to\
+          \ send SCH notifications.\n contact-email-addr sch-smart-licensing@cisco.com\n\
+          \ profile \"CiscoTAC-1\"\n  destination transport-method http\n!\n!\n!\n\
+          !\n!\n!\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n24
+    image_definition: null
+    label: BLUE-84
+    node_definition: cat8000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 920
+    y: 320
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i2
+    i2: i2
+    conditioning: {}
+    label: PE11-GigabitEthernet0/0/0/0<->P12-GigabitEthernet0/0/0/0
+  - id: l1
+    n1: n0
+    n2: n1
+    i1: i3
+    i2: i3
+    conditioning: {}
+    label: PE11-GigabitEthernet0/0/0/1<->P12-GigabitEthernet0/0/0/1
+  - id: l2
+    n1: n2
+    n2: n3
+    i1: i2
+    i2: i2
+    conditioning: {}
+    label: P17-GigabitEthernet0/0/0/0<->P18-GigabitEthernet0/0/0/0
+  - id: l3
+    n1: n2
+    n2: n3
+    i1: i3
+    i2: i3
+    conditioning: {}
+    label: P17-GigabitEthernet0/0/0/1<->P18-GigabitEthernet0/0/0/1
+  - id: l4
+    n1: n4
+    n2: n5
+    i1: i2
+    i2: i2
+    conditioning: {}
+    label: P15-GigabitEthernet0/0/0/0<->PE16-GigabitEthernet0/0/0/0
+  - id: l5
+    n1: n4
+    n2: n5
+    i1: i3
+    i2: i3
+    conditioning: {}
+    label: P15-GigabitEthernet0/0/0/1<->PE16-GigabitEthernet0/0/0/1
+  - id: l6
+    n1: n1
+    n2: n8
+    i1: i4
+    i2: i1
+    conditioning: {}
+    label: P12-GigabitEthernet0/0/0/2<->PE13-GigabitEthernet1
+  - id: l7
+    n1: n9
+    n2: n4
+    i1: i1
+    i2: i4
+    conditioning: {}
+    label: PE14-GigabitEthernet1<->P15-GigabitEthernet0/0/0/2
+  - id: l8
+    n1: n0
+    n2: n9
+    i1: i4
+    i2: i2
+    conditioning: {}
+    label: PE11-GigabitEthernet0/0/0/2<->PE14-GigabitEthernet2
+  - id: l9
+    n1: n1
+    n2: n4
+    i1: i5
+    i2: i5
+    conditioning: {}
+    label: P12-GigabitEthernet0/0/0/3<->P15-GigabitEthernet0/0/0/3
+  - id: l10
+    n1: n8
+    n2: n5
+    i1: i2
+    i2: i4
+    conditioning: {}
+    label: PE13-GigabitEthernet2<->PE16-GigabitEthernet0/0/0/2
+  - id: l11
+    n1: n2
+    n2: n0
+    i1: i4
+    i2: i5
+    conditioning: {}
+    label: P17-GigabitEthernet0/0/0/2<->PE11-GigabitEthernet0/0/0/3
+  - id: l12
+    n1: n3
+    n2: n5
+    i1: i4
+    i2: i5
+    conditioning: {}
+    label: P18-GigabitEthernet0/0/0/2<->PE16-GigabitEthernet0/0/0/3
+  - id: l13
+    n1: n2
+    n2: n9
+    i1: i5
+    i2: i3
+    conditioning: {}
+    label: P17-GigabitEthernet0/0/0/3<->PE14-GigabitEthernet3
+  - id: l14
+    n1: n3
+    n2: n8
+    i1: i5
+    i2: i3
+    conditioning: {}
+    label: P18-GigabitEthernet0/0/0/3<->PE13-GigabitEthernet3
+  - id: l15
+    n1: n2
+    n2: n1
+    i1: i6
+    i2: i6
+    conditioning: {}
+    label: P17-GigabitEthernet0/0/0/4<->P12-GigabitEthernet0/0/0/4
+  - id: l16
+    n1: n4
+    n2: n3
+    i1: i6
+    i2: i6
+    conditioning: {}
+    label: P15-GigabitEthernet0/0/0/4<->P18-GigabitEthernet0/0/0/4
+  - id: l17
+    n1: n6
+    n2: n10
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: PE21-GigabitEthernet0/0/0/0<->PE22-GigabitEthernet1
+  - id: l18
+    n1: n12
+    n2: n7
+    i1: i1
+    i2: i2
+    conditioning: {}
+    label: PE23-GigabitEthernet1<->PE24-GigabitEthernet0/0/0/0
+  - id: l19
+    n1: n6
+    n2: n12
+    i1: i3
+    i2: i2
+    conditioning: {}
+    label: PE21-GigabitEthernet0/0/0/1<->PE23-GigabitEthernet2
+  - id: l20
+    n1: n10
+    n2: n7
+    i1: i2
+    i2: i3
+    conditioning: {}
+    label: PE22-GigabitEthernet2<->PE24-GigabitEthernet0/0/0/1
+  - id: l21
+    n1: n6
+    n2: n11
+    i1: i4
+    i2: i1
+    conditioning: {}
+    label: PE21-GigabitEthernet0/0/0/2<->P25-GigabitEthernet1
+  - id: l22
+    n1: n11
+    n2: n10
+    i1: i2
+    i2: i3
+    conditioning: {}
+    label: P25-GigabitEthernet2<->PE22-GigabitEthernet3
+  - id: l23
+    n1: n11
+    n2: n7
+    i1: i3
+    i2: i4
+    conditioning: {}
+    label: P25-GigabitEthernet3<->PE24-GigabitEthernet0/0/0/2
+  - id: l24
+    n1: n11
+    n2: n12
+    i1: i4
+    i2: i3
+    conditioning: {}
+    label: P25-GigabitEthernet4<->PE23-GigabitEthernet3
+  - id: l25
+    n1: n5
+    n2: n12
+    i1: i6
+    i2: i4
+    conditioning: {}
+    label: PE16-GigabitEthernet0/0/0/4<->PE23-GigabitEthernet4
+  - id: l26
+    n1: n8
+    n2: n6
+    i1: i4
+    i2: i6
+    conditioning: {}
+    label: PE13-GigabitEthernet4<->PE21-GigabitEthernet0/0/0/4
+  - id: l27
+    n1: n8
+    n2: n12
+    i1: i5
+    i2: i5
+    conditioning: {}
+    label: PE13-GigabitEthernet5<->PE23-GigabitEthernet5
+  - id: l28
+    n1: n5
+    n2: n6
+    i1: i7
+    i2: i7
+    conditioning: {}
+    label: PE16-GigabitEthernet0/0/0/5<->PE21-GigabitEthernet0/0/0/5
+  - id: l29
+    n1: n19
+    n2: n6
+    i1: i1
+    i2: i5
+    conditioning: {}
+    label: RED-73-GigabitEthernet0/0<->PE21-GigabitEthernet0/0/0/3
+  - id: l30
+    n1: n15
+    n2: n10
+    i1: i1
+    i2: i4
+    conditioning: {}
+    label: GREEN-93-GigabitEthernet0/0<->PE22-GigabitEthernet4
+  - id: l31
+    n1: n23
+    n2: n10
+    i1: i1
+    i2: i5
+    conditioning: {}
+    label: RED-74-GigabitEthernet1<->PE22-GigabitEthernet5
+  - id: l32
+    n1: n23
+    n2: n7
+    i1: i2
+    i2: i5
+    conditioning: {}
+    label: RED-74-GigabitEthernet2<->PE24-GigabitEthernet0/0/0/3
+  - id: l33
+    n1: n24
+    n2: n7
+    i1: i1
+    i2: i6
+    conditioning: {}
+    label: BLUE-84-GigabitEthernet1<->PE24-GigabitEthernet0/0/0/4
+  - id: l34
+    n1: n24
+    n2: n10
+    i1: i2
+    i2: i6
+    conditioning: {}
+    label: BLUE-84-GigabitEthernet2<->PE22-GigabitEthernet6
+  - id: l35
+    n1: n24
+    n2: n23
+    i1: i3
+    i2: i3
+    conditioning: {}
+    label: BLUE-84-GigabitEthernet3<->RED-74-GigabitEthernet3
+  - id: l36
+    n1: n22
+    n2: n9
+    i1: i1
+    i2: i4
+    conditioning: {}
+    label: BLUE-81-GigabitEthernet1<->PE14-GigabitEthernet4
+  - id: l37
+    n1: n22
+    n2: n21
+    i1: i3
+    i2: i3
+    conditioning: {}
+    label: BLUE-81-GigabitEthernet3<->RED-71-GigabitEthernet3
+  - id: l38
+    n1: n16
+    n2: n7
+    i1: i1
+    i2: i7
+    conditioning: {}
+    label: GREEN-94-GigabitEthernet0/0<->PE24-GigabitEthernet0/0/0/5
+  - id: l39
+    n1: n20
+    n2: n12
+    i1: i1
+    i2: i6
+    conditioning: {}
+    label: BLUE-83-GigabitEthernet0/0<->PE23-GigabitEthernet6
+  - id: l40
+    n1: n0
+    n2: n14
+    i1: i6
+    i2: i1
+    conditioning: {}
+    label: PE11-GigabitEthernet0/0/0/4<->GREEN-91-GigabitEthernet0/0
+  - id: l41
+    n1: n21
+    n2: n0
+    i1: i1
+    i2: i7
+    conditioning: {}
+    label: RED-71-GigabitEthernet1<->PE11-GigabitEthernet0/0/0/5
+  - id: l42
+    n1: n22
+    n2: n0
+    i1: i2
+    i2: i8
+    conditioning: {}
+    label: BLUE-81-GigabitEthernet2<->PE11-GigabitEthernet0/0/0/6
+  - id: l43
+    n1: n9
+    n2: n21
+    i1: i5
+    i2: i2
+    conditioning: {}
+    label: PE14-GigabitEthernet5<->RED-71-GigabitEthernet2
+  - id: l44
+    n1: n9
+    n2: n18
+    i1: i6
+    i2: i1
+    conditioning: {}
+    label: PE14-GigabitEthernet6<->GREEN-92-GigabitEthernet0/0
+  - id: l45
+    n1: n5
+    n2: n17
+    i1: i8
+    i2: i1
+    conditioning: {}
+    label: PE16-GigabitEthernet0/0/0/6<->RED-72-GigabitEthernet0/0
+  - id: l46
+    n1: n8
+    n2: n13
+    i1: i6
+    i2: i1
+    conditioning: {}
+    label: PE13-GigabitEthernet6<->BLUE-82-GigabitEthernet0/0
+lab:
+  description: Clean starting topology. No IGP, no BGP.
+  notes: |-
+    # CCIE SP v5.1 lab topology
+
+    - CPEs - IOSv 15.9, CSR8000v
+    - AS1239 - CSR1000v + XRd
+    - AS3356 - CSR8000v + XRd
+  title: s01ch01t01.00.BaseIPv4IPv6Topology
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
