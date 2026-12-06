@@ -55,6 +55,7 @@ username cisco privilege 15 password 0 cisco
 redundancy
 !
 interface Loopback0
+ no shutdown
  ip address 109.109.255.254 255.255.255.255
  ipv6 address 2001:109:109:255::254/128
 !
@@ -86,6 +87,7 @@ interface GigabitEthernet3
  no shutdown
 !
 interface GigabitEthernet4
+ no shutdown
  no ip address
  negotiation auto
  no mop enabled

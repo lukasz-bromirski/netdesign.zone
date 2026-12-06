@@ -10,7 +10,7 @@ service timestamps log datetime msec
 no service password-encryption
 service sequence-numbers
 !
-hostname GREEN-R3
+hostname GREEN-93
 !
 boot-start-marker
 boot-end-marker
