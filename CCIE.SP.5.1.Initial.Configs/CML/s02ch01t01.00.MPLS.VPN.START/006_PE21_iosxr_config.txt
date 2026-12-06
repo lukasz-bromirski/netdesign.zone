@@ -1,5 +1,5 @@
 
-Building configuration...
+!! Building configuration...
 !! IOS XR Configuration 7.9.2
 !! Last configuration change at Mon Jan 1 01:00:01 2026 by cisco
 !
@@ -50,6 +50,7 @@ call-home
   destination transport-method http
 !
 interface Loopback0
+ no shutdown
  ipv4 address 33.56.255.21 255.255.255.255
  ipv6 address 2001:33:56:255::21/128
 !
@@ -60,36 +61,42 @@ interface GigabitEthernet0/0/0/0
  ipv4 address 33.56.12.21 255.255.255.0
  ipv6 address fe80::21 link-local
  ipv6 address 2001:33:56:12::21/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/1
  ipv4 address 33.56.13.21 255.255.255.0
  ipv6 address fe80::21 link-local
  ipv6 address 2001:33:56:13::21/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/2
  ipv4 address 33.56.15.21 255.255.255.0
  ipv6 address fe80::21 link-local
  ipv6 address 2001:33:56:15::21/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/3
  ipv4 address 33.56.217.21 255.255.255.0
  ipv6 address fe80::21 link-local
  ipv6 address 2001:33:56:217::21/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/4
  ipv4 address 12.39.132.21 255.255.255.0
  ipv6 address fe80::21 link-local
  ipv6 address 2001:12:39:132::21/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/5
  ipv4 address 33.56.162.21 255.255.255.0
  ipv6 address fe80::21 link-local
  ipv6 address 2001:33:56:162::21/64
+ load-interval 30
  no shutdown
 !
 route-policy DROP
@@ -106,7 +113,6 @@ router ospf AS3356
  auto-cost reference-bandwidth 100000
  address-family ipv4 unicast
  area 0
-  mpls traffic-eng
   interface Loopback0
    passive enable
   !
@@ -121,8 +127,6 @@ router ospf AS3356
   interface GigabitEthernet0/0/0/2
    network point-to-point
    prefix-suppression
- !
- mpls traffic-eng router-id Loopback0
 !
 router ospfv3 AS3356
  router-id 33.56.255.21
@@ -191,27 +195,7 @@ router bgp 3356
    route-policy PASS in
    route-policy PASS out
 !
-mpls oam
-!
-rsvp
- interface GigabitEthernet0/0/0/0
-  bandwidth percentage 100
- !
- interface GigabitEthernet0/0/0/1
-  bandwidth percentage 100
- !
- interface GigabitEthernet0/0/0/2
-  bandwidth percentage 100
-!
-mpls traffic-eng
- interface GigabitEthernet0/0/0/0
- !
- interface GigabitEthernet0/0/0/1
- !
- interface GigabitEthernet0/0/0/2
-!
 mpls ldp
- router-id 33.56.255.21
 !
 mpls label range table 0 332100 332199
 telnet vrf default ipv4 server max-servers 10

@@ -53,6 +53,7 @@ username cisco privilege 15 password 0 cisco
 redundancy
 !
 interface Loopback0
+ no shutdown
  ip address 12.39.255.14 255.255.255.255
  ip router isis AS1239
  ipv6 address 2001:12:39:255::14/128
@@ -119,12 +120,14 @@ interface GigabitEthernet6
  no shutdown
 !
 interface GigabitEthernet7
+ no shutdown
  no ip address
  negotiation auto
  no mop enabled
  no mop sysid
 !
 interface GigabitEthernet8
+ no shutdown
  no ip address
  negotiation auto
  no mop enabled

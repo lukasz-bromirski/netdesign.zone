@@ -1,16 +1,17 @@
 Building configuration...
 
-Current configuration : 7850 bytes
+Current configuration : 7901 bytes
 !
 ! Last configuration change at Mon Jan 1 01:00:01 2026 by cisco
 !
-version 17.9
+version 17.13
 service timestamps debug datetime msec
 service timestamps log datetime msec
 service sequence-numbers
 no service call-home
 platform qfp utilization monitor load 80
 platform punt-keepalive disable-kernel-core
+platform sslvpn use-pd
 platform console serial
 !
 hostname RED-71
@@ -29,21 +30,22 @@ vrf definition MGMNT
 !
 no logging console
 no aaa new-model
+!
 ip icmp rate-limit unreachable 1
 !
 ip domain name netdesign.zone
 !
 login on-success log
-ipv6 unicast-routing
 !
 subscriber templating
+ipv6 unicast-routing
 !
-multilink bundle-name authenticated
+pae
 !
-license udi pid C8000V sn 9MVTA0E5357
+license udi pid C8000V sn 9041RAE06HQ
 license boot level network-advantage addon dna-advantage
-diagnostic bootup level minimal
 memory free low-watermark processor 63718
+diagnostic bootup level minimal
 !
 spanning-tree extend system-id
 !
@@ -54,6 +56,7 @@ username cisco privilege 15 password 0 cisco
 redundancy
 !
 interface Loopback0
+ no shutdown
  ip address 109.109.255.1 255.255.255.255
  ipv6 address 2001:109:109:255::1/128
 !
@@ -62,32 +65,30 @@ interface GigabitEthernet1
  negotiation auto
  ipv6 address FE80::71 link-local
  ipv6 address 2001:12:39:171::71/64
- no mop enabled
- no mop sysid
  no shutdown
+ no mop sysid
 !
 interface GigabitEthernet2
  ip address 12.39.147.71 255.255.255.0
  negotiation auto
  ipv6 address FE80::71 link-local
  ipv6 address 2001:12:39:147::71/64
- no mop enabled
- no mop sysid
  no shutdown
+ no mop sysid
 !
 interface GigabitEthernet3
  ip address 172.16.66.1 255.255.255.0
  negotiation auto
- ipv6 address FE80::1 link-local
+ ipv6 address FE80::71 link-local
  ipv6 address 2001:DB8:7181::71/64
- no mop enabled
- no mop sysid
  no shutdown
+ no mop sysid
 !
 interface GigabitEthernet4
  no ip address
+ shutdown
  negotiation auto
- no mop enabled
+ no shutdown
  no mop sysid
 !
 router bgp 109
@@ -118,10 +119,11 @@ router bgp 109
  exit-address-family
 !
 no ip forward-protocol nd
+!
 no ip http server
 no ip http secure-server
-!
 ip route 109.109.0.0 255.255.0.0 Null0
+ip ssh bulk-mode 131072
 !
 ipv6 route 2001:109:109::/48 Null0
 !
@@ -154,7 +156,7 @@ call-home
  ! the email address configured in Cisco Smart License Portal will be used as contact email address to send SCH notifications.
  contact-email-addr sch-smart-licensing@cisco.com
  profile "CiscoTAC-1"
-  no active
+  active
   destination transport-method http
 !
 end

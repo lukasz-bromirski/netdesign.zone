@@ -54,6 +54,7 @@ interface Bundle-Ether1516
  no shutdown
 !
 interface Loopback0
+ no shutdown
  ipv4 address 12.39.255.16 255.255.255.255
  ipv6 address 2001:12:39:255::16/128
 !

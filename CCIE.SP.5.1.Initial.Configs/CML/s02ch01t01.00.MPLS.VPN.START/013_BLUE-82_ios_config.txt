@@ -1,6 +1,6 @@
 Building configuration...
 
-Current configuration : 3431 bytes
+Current configuration : 3435 bytes
 !
 ! Last configuration change at Mon Jan 1 01:00:01 2026 by cisco
 !
@@ -46,13 +46,13 @@ username cisco privilege 15 password 0 cisco
 redundancy
 !
 interface GigabitEthernet0/0
+ no shutdown
  ip address 12.39.138.82 255.255.255.0
  duplex auto
  speed auto
  media-type rj45
  ipv6 address FE80::82 link-local
  ipv6 address 2001:12:39:138::82/64
- no shutdown
 !
 interface GigabitEthernet0/1
  no ip address
@@ -84,7 +84,7 @@ ipv6 ioam timestamp
 !
 control-plane
 !
-banner exec ^CCC
+banner exec ^CCCC
 **************************************************************************
 * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
 * education. IOSv is provided as-is and is not supported by Cisco's      *
@@ -93,7 +93,7 @@ banner exec ^CCC
 * purposes is expressly prohibited except as otherwise authorized by     *
 * Cisco in writing.                                                      *
 **************************************************************************^C
-banner incoming ^CCC
+banner incoming ^CCCC
 **************************************************************************
 * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
 * education. IOSv is provided as-is and is not supported by Cisco's      *
@@ -102,7 +102,7 @@ banner incoming ^CCC
 * purposes is expressly prohibited except as otherwise authorized by     *
 * Cisco in writing.                                                      *
 **************************************************************************^C
-banner login ^CCC
+banner login ^CCCC
 **************************************************************************
 * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
 * education. IOSv is provided as-is and is not supported by Cisco's      *

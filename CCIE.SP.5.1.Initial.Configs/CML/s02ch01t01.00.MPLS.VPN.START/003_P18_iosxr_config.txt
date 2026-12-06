@@ -1,5 +1,5 @@
 
-Building configuration...
+!! Building configuration...
 !! IOS XR Configuration 7.9.2
 !! Last configuration change at Mon Jan 1 01:00:01 2026 by cisco
 !
@@ -54,6 +54,7 @@ call-home
   destination transport-method http
 !
 interface Loopback0
+ no shutdown
  ipv4 address 12.39.255.18 255.255.255.255
  ipv6 address 2001:12:39:255::18/128
 !
@@ -64,30 +65,35 @@ interface GigabitEthernet0/0/0/0
  ipv4 address 12.39.171.18 255.255.255.0
  ipv6 address fe80::18 link-local
  ipv6 address 2001:12:39:171::18/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/1
  ipv4 address 12.39.178.18 255.255.255.0
  ipv6 address fe80::18 link-local
  ipv6 address 2001:12:39:178::18/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/2
  ipv4 address 12.39.68.18 255.255.255.0
  ipv6 address fe80::18 link-local
  ipv6 address 2001:12:39:68::18/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/3
  ipv4 address 12.39.38.18 255.255.255.0
  ipv6 address fe80::18 link-local
  ipv6 address 2001:12:39:38::18/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/4
  ipv4 address 12.39.58.18 255.255.255.0
  ipv6 address fe80::18 link-local
  ipv6 address 2001:12:39:58::18/64
+ load-interval 30
  no shutdown
 !
 route-policy DROP
@@ -104,8 +110,6 @@ router isis AS1239
  log adjacency changes
  address-family ipv4 unicast
   metric-style wide
-  mpls traffic-eng level-2-only
-  mpls traffic-eng router-id Loopback0
   mpls ldp auto-config
  !
  address-family ipv6 unicast
@@ -178,32 +182,7 @@ router bgp 1239
   address-family ipv6 unicast
    use af-group AF-AS1239-V6
 !
-mpls oam
-!
-rsvp
- interface GigabitEthernet0/0/0/0
- !
- interface GigabitEthernet0/0/0/1
- !
- interface GigabitEthernet0/0/0/2
- !
- interface GigabitEthernet0/0/0/3
- !
- interface GigabitEthernet0/0/0/4
-!
-mpls traffic-eng
- interface GigabitEthernet0/0/0/0
- !
- interface GigabitEthernet0/0/0/1
- !
- interface GigabitEthernet0/0/0/2
- !
- interface GigabitEthernet0/0/0/3
- !
- interface GigabitEthernet0/0/0/4
-!
 mpls ldp
- router-id 12.39.255.18
 !
 mpls label range table 0 121800 121899
 telnet vrf default ipv4 server max-servers 10

@@ -1,5 +1,5 @@
 
-Building configuration...
+!! Building configuration...
 !! IOS XR Configuration 7.9.2
 !! Last configuration change at Mon Jan 1 01:00:01 2026 by cisco
 !
@@ -23,12 +23,6 @@ username lab
  group root-lr
  group cisco-support
  password 7 1511021F0725
-!
-explicit-path name PE24PE21
- index 10 next-address strict ipv4 unicast 33.56.255.23
- index 20 next-address strict ipv4 unicast 33.56.255.25
- index 30 next-address strict ipv4 unicast 33.56.255.22
- index 40 next-address strict ipv4 unicast 33.56.255.21
 !
 line template vty
  timestamp disable
@@ -54,16 +48,9 @@ call-home
   destination transport-method http
 !
 interface Loopback0
+ no shutdown
  ipv4 address 33.56.255.24 255.255.255.255
  ipv6 address 2001:33:56:255::24/128
-!
-interface tunnel-te2421
- ipv4 unnumbered Loopback0
- autoroute announce
- !
- destination 33.56.255.21
- path-option 10 explicit name PE24PE21
- no shutdown
 !
 interface MgmtEth0/RP0/CPU0/0
  shutdown
@@ -72,36 +59,42 @@ interface GigabitEthernet0/0/0/0
  ipv4 address 33.56.34.24 255.255.255.0
  ipv6 address fe80::24 link-local
  ipv6 address 2001:33:56:34::24/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/1
  ipv4 address 33.56.24.24 255.255.255.0
  ipv6 address fe80::24 link-local
  ipv6 address 2001:33:56:24::24/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/2
  ipv4 address 33.56.45.24 255.255.255.0
  ipv6 address fe80::24 link-local
  ipv6 address 2001:33:56:45::24/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/3
  ipv4 address 33.56.247.24 255.255.255.0
  ipv6 address fe80::24 link-local
  ipv6 address 2001:33:56:247::24/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/4
  ipv4 address 33.56.248.24 255.255.255.0
  ipv6 address fe80::24 link-local
  ipv6 address 2001:33:56:248::24/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/5
  ipv4 address 33.56.249.24 255.255.255.0
  ipv6 address fe80::24 link-local
  ipv6 address 2001:33:56:249::24/64
+ load-interval 30
  no shutdown
 !
 route-policy DROP
@@ -118,7 +111,6 @@ router ospf AS3356
  auto-cost reference-bandwidth 100000
  address-family ipv4 unicast
  area 0
-  mpls traffic-eng
   interface Loopback0
    passive enable
   !
@@ -133,8 +125,6 @@ router ospf AS3356
   interface GigabitEthernet0/0/0/2
    network point-to-point
    prefix-suppression
- !
- mpls traffic-eng router-id Loopback0
 !
 router ospfv3 AS3356
  router-id 33.56.255.24
@@ -203,24 +193,7 @@ router bgp 3356
    route-policy PASS in
    route-policy PASS out
 !
-mpls oam
-!
-rsvp
- interface GigabitEthernet0/0/0/0
- !
- interface GigabitEthernet0/0/0/1
- !
- interface GigabitEthernet0/0/0/2
-!
-mpls traffic-eng
- interface GigabitEthernet0/0/0/0
- !
- interface GigabitEthernet0/0/0/1
- !
- interface GigabitEthernet0/0/0/2
-!
 mpls ldp
- router-id 33.56.255.24
 !
 mpls label range table 0 332400 332499
 telnet vrf default ipv4 server max-servers 10

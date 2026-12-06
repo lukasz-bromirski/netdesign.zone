@@ -48,6 +48,7 @@ call-home
   destination transport-method http
 !
 interface Loopback0
+ no shutdown
  ipv4 address 33.56.255.24 255.255.255.255
  ipv6 address 2001:33:56:255::24/128
 !

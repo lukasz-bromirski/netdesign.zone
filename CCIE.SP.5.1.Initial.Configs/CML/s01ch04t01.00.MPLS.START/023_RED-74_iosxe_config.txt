@@ -55,6 +55,7 @@ username cisco privilege 15 password 0 cisco
 redundancy
 !
 interface Loopback0
+ no shutdown
  ip address 144.144.255.1 255.255.255.255
  ipv6 address 2001:144:144:255::1/128
 !
@@ -86,13 +87,14 @@ interface GigabitEthernet3
  no shutdown
 !
 interface GigabitEthernet4
+ no shutdown
  no ip address
  negotiation auto
  no mop enabled
  no mop sysid
 !
 router bgp 144
- bgp router-id 144.144.254.1
+ bgp router-id 144.144.255.1
  bgp log-neighbor-changes
  no bgp default ipv4-unicast
  neighbor 2001:33:56:227::22 remote-as 3356
@@ -112,7 +114,7 @@ router bgp 144
  !
  address-family ipv6
   network 2001:144:144::/48
-  network 2001:144:144:255::254/128
+  network 2001:144:144:255::1/128
   neighbor 2001:33:56:227::22 activate
   neighbor 2001:33:56:247::24 activate
   neighbor 2001:DB8:7484::84 activate

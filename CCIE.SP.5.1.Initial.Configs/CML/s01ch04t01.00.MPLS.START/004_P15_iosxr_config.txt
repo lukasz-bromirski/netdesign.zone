@@ -60,6 +60,7 @@ interface Bundle-Ether1516
  no shutdown
 !
 interface Loopback0
+ no shutdown
  ipv4 address 12.39.255.15 255.255.255.255
  ipv6 address 2001:12:39:255::15/128
 !
@@ -83,7 +84,7 @@ interface GigabitEthernet0/0/0/2
 interface GigabitEthernet0/0/0/3
  ipv4 address 12.39.25.15 255.255.255.0
  ipv6 address fe80::15 link-local
- ipv6 address 2001:12:39:25::16/64
+ ipv6 address 2001:12:39:25::15/64
  no shutdown
 !
 interface GigabitEthernet0/0/0/4

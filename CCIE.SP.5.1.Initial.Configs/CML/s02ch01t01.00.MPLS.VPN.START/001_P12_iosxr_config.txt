@@ -1,5 +1,5 @@
 
-Building configuration...
+!! Building configuration...
 !! IOS XR Configuration 7.9.2
 !! Last configuration change at Mon Jan 1 01:00:01 2026 by cisco
 !
@@ -57,39 +57,46 @@ interface Bundle-Ether1112
  ipv4 address 12.39.12.12 255.255.255.0
  ipv6 address fe80::12 link-local
  ipv6 address 2001:12:39:12::12/64
+ load-interval 30
  no shutdown
 !
 interface Loopback0
  ipv4 address 12.39.255.12 255.255.255.255
  ipv6 address 2001:12:39:255::12/128
+ no shutdown
 !
 interface MgmtEth0/RP0/CPU0/0
  shutdown
 !
 interface GigabitEthernet0/0/0/0
  bundle id 1112 mode active
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/1
  bundle id 1112 mode active
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/2
  ipv4 address 12.39.23.12 255.255.255.0
  ipv6 address fe80::12 link-local
  ipv6 address 2001:12:39:23::12/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/3
  ipv4 address 12.39.25.12 255.255.255.0
  ipv6 address fe80::12 link-local
  ipv6 address 2001:12:39:25::12/64
+ load-interval 30
  no shutdown
 !
 interface GigabitEthernet0/0/0/4
  ipv4 address 12.39.27.12 255.255.255.0
  ipv6 address fe80::12 link-local
  ipv6 address 2001:12:39:27::12/64
+ load-interval 30
  no shutdown
 !
 route-policy DROP
@@ -106,8 +113,6 @@ router isis AS1239
  log adjacency changes
  address-family ipv4 unicast
   metric-style wide
-  mpls traffic-eng level-2-only
-  mpls traffic-eng router-id Loopback0
   mpls ldp auto-config
  !
  address-family ipv6 unicast
@@ -174,28 +179,7 @@ router bgp 1239
   address-family ipv6 unicast
    use af-group AF-AS1239-V6
 !
-mpls oam
-!
-rsvp
- interface Bundle-Ether1112
- !
- interface GigabitEthernet0/0/0/2
- !
- interface GigabitEthernet0/0/0/3
- !
- interface GigabitEthernet0/0/0/4
-!
-mpls traffic-eng
- interface Bundle-Ether1112
- !
- interface GigabitEthernet0/0/0/2
- !
- interface GigabitEthernet0/0/0/3
- !
- interface GigabitEthernet0/0/0/4
-!
 mpls ldp
- router-id 12.39.255.12
 !
 mpls label range table 0 121200 121299
 telnet vrf default ipv4 server max-servers 10
